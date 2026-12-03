@@ -67,7 +67,7 @@
     if (st && !st.ok) {
       top = `<div class="demo">공매 물건을 가져오지 못했어요: ${esc((st.errors || [])[0] || "")}<br>
         공공데이터포털에서 <a target="_blank" rel="noopener" href="https://www.data.go.kr/data/15157207/openapi.do">한국자산관리공사_차세대 온비드 부동산 물건목록 조회서비스</a>를
-        활용신청하면 다음 날부터 자동으로 채워져요 (기존 인증키 그대로 사용).</div>`;
+        활용신청하면 다음 날부터 자동으로 채워져요. 다른 계정에서 신청했다면 그 인증키를 GitHub Secrets에 <b>ONBID_KEY</b>로 넣어주세요.</div>`;
     }
     summaryEl.textContent = st && st.ok ? `공매 진행·예정 주거용 물건 ${items.length}건 (관심 구, 최저입찰가 조건 이내)` : "";
     listEl.innerHTML = `<div class="yt-wrap">${top}

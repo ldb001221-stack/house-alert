@@ -65,7 +65,7 @@ def load_secrets() -> dict:
     if SECRETS_PATH.exists():
         with open(SECRETS_PATH, "rb") as f:
             s.update({k.upper(): str(v) for k, v in tomllib.load(f).items()})
-    for k in ("DATA_GO_KR_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID", "SITE_URL"):
+    for k in ("DATA_GO_KR_KEY", "ONBID_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID", "SITE_URL"):
         if os.environ.get(k):
             s[k] = os.environ[k].strip()
     if "SITE_URL" not in s and os.environ.get("GITHUB_REPOSITORY"):
@@ -747,15 +747,17 @@ def run(send_telegram: bool = True) -> None:
 
     auctions: list[dict] = []
     auction_ok = False
-    if cfg.get("auction", {}).get("enabled") and key:
+    # 온비드는 다른 공공데이터포털 계정의 키를 따로 쓸 수 있어요 (없으면 DATA_GO_KR_KEY 사용)
+    onbid_key = urllib.parse.unquote(secrets.get("ONBID_KEY", "")) or key
+    if cfg.get("auction", {}).get("enabled") and onbid_key:
         try:
-            auctions = collect_onbid(cfg, key)
+            auctions = collect_onbid(cfg, onbid_key)
             auction_ok = True
             status["공매(온비드)"] = {"ok": True, "count": len(auctions)}
         except Exception as e:
             msg = str(e)[:200]
             if "403" in msg or "SERVICE_KEY" in msg or "등록되지 않은" in msg:
-                msg = "온비드 API 활용신청이 필요해요 (공공데이터포털 '차세대 온비드 부동산 물건목록 조회서비스')"
+                msg = f"온비드 API 활용신청이 필요해요 (공공데이터포털 '차세대 온비드 부동산 물건목록 조회서비스') [원문: {msg[:120]}]"
             status["공매(온비드)"] = {"ok": False, "errors": [msg], "error_count": 1, "setup": True}
 
     seen = load_json(SEEN_PATH, None)
