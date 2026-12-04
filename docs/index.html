@@ -148,6 +148,20 @@ select,.toggle{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var
 .notice a.title{color:var(--text);font-weight:600;text-decoration:none}
 .notice a.title:hover{text-decoration:underline}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+.area-btn{margin:10px 0 0 6px;font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;
+  background:var(--surface);color:var(--text);border:1px solid var(--accent)}
+.area-panel{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.area-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.area-presets button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+.area-presets button.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.area-grid .g{white-space:nowrap}
+.area-grid label{display:flex;align-items:center;gap:6px;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.area-grid label.fav{border-color:var(--accent)}
+.area-grid input{width:16px;height:16px;flex:none}
+.area-grid .meta{margin-left:auto;font-size:12px}
+.area-grid .nn{color:var(--new);font-weight:700;font-size:11px}
+.more{grid-column:1/-1;justify-self:center;font:inherit;font-size:14px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .status{margin-top:36px;font-size:12px;color:var(--muted)}
 .status .bad{color:var(--warn)}
 .demo{background:var(--new-soft);color:var(--new);padding:8px 12px;border-radius:8px;font-size:13px;margin-top:12px}
@@ -162,7 +176,8 @@ footer{margin-top:24px;font-size:12px;color:var(--muted)}
     <div class="sub" id="updated">불러오는 중…</div>
     <div id="demo"></div>
     <div class="criteria" id="criteria"></div>
-    <button class="fin-open" id="fin-open" type="button">💰 내 자금 설정</button>
+    <button class="fin-open" id="fin-open" type="button">💰 내 자금 설정</button><button class="area-btn" id="area-btn" type="button" hidden>📍 지역</button>
+    <div class="area-panel" id="area-panel" hidden></div>
   </header>
 
   <nav class="tabs" role="tablist" id="tabs"></nav>
@@ -178,7 +193,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted)}
       <option value="ppy">평당가 낮은순</option>
     </select>
     <label class="toggle"><input type="checkbox" id="f-new"> 새 항목만</label>
-    <label class="toggle" id="f-odd-wrap"><input type="checkbox" id="f-odd"> ⚠️ 이상 거래 보기</label>
+    <label class="toggle" id="f-odd-wrap"><input type="checkbox" id="f-odd"> ⚠️ 이상 거래만 보기</label>
     <label class="toggle" id="f-all-wrap" hidden><input type="checkbox" id="f-all"> 발표·결과 공고도 보기</label>
   </div>
   <p class="summary" id="summary"></p>
@@ -274,7 +289,7 @@ function dealCard(r){
       <span>${isNew(r) ? '<span class="badge new">NEW</span> ' : ""}<span class="badge type">${esc(r.htype)}</span></span></div>
     ${oddNote(r)}
     <div class="name">${esc(r.name)}</div>
-    <div class="meta">${esc(r.region)} · ${esc(r.dong)} ${esc(r.jibun || "")}</div>
+    <div class="meta">${r.fav && AREA.mode !== "fav" ? "⭐ " : ""}${esc(r.fav && AREA.mode === "fav" ? r.fav : r.region)} · ${esc(r.dong)} ${esc(r.jibun || "")}</div>
     <div class="meta">${r.pyeong}평 (${r.area}㎡) · ${r.floor}층 · ${r.built || "?"}년식${ppy}</div>
     <div class="meta">계약일 ${esc(r.date)}${r.contract ? " · " + esc(r.contract) : ""}</div>
     ${window.HAFin ? HAFin.summary(r) : ""}
@@ -324,13 +339,14 @@ function renderTabs(){
       const nn = pool.filter(isNew).length;
       return `<button class="tab" role="tab" aria-selected="${t.key === tab}" data-k="${t.key}">${t.label}<span class="n">${cnt}</span>${nn ? `<span class="nn">+${nn}</span>` : ""}</button>`;
     }
-    const items = (DATA[t.key] || []).filter(x => t.key !== "notices" ? (showOdd() || !x.odd) : (x.wanted && x.source !== "청년안심주택"));
+    const items = (DATA[t.key] || []).filter(x => t.key !== "notices" ? (showOdd() ? x.odd : !x.odd) : (x.wanted && x.source !== "청년안심주택"));
     const nn = items.filter(isNew).length;
     return `<button class="tab" role="tab" aria-selected="${t.key === tab}" data-k="${t.key}">${t.label}<span class="n">${items.length}</span>${nn ? `<span class="nn">+${nn}</span>` : ""}</button>`;
   }).join("");
   $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {
     tab = b.dataset.k; try { localStorage.setItem("ha-tab", tab); } catch(e){}
-    renderTabs(); fillFilters(); render();
+    shown = PAGE; renderTabs(); fillFilters(); render();
+    if (DATA.areas) renderAreaPanel();
   });
 }
 
@@ -340,9 +356,22 @@ function fillFilters(){
   if (custom) return;
   const isN = tab === "notices";
   const items = DATA[tab] || [];
-  const regions = [...new Set(items.map(x => isN ? x.source : x.region))];
   const types = [...new Set(items.map(x => isN ? x.category : x.htype).filter(Boolean))];
-  $("f-region").innerHTML = `<option value="">${isN ? "LH + SH" : "전체 지역"}</option>` + regions.map(r => `<option>${esc(r)}</option>`).join("");
+  const keep = $("f-region").value;
+  if (isN){
+    const regions = [...new Set(items.map(x => x.source))];
+    $("f-region").innerHTML = `<option value="">LH + SH</option>` + regions.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+  } else if (AREA.mode === "fav" && DATA.areas){
+    const favs = [...new Set(items.map(x => x.fav).filter(Boolean))];
+    $("f-region").innerHTML = `<option value="">관심 지역 전체</option>` + favs.map(r => `<option value="f:${esc(r)}">${esc(r)}</option>`).join("");
+  } else {
+    const by = {};
+    items.forEach(x => (by[x.region] = by[x.region] || new Set()).add(x.dong));
+    $("f-region").innerHTML = `<option value="">선택한 지역 전체</option>` + Object.keys(by).sort().map(g =>
+      `<optgroup label="${esc(g)}"><option value="g:${esc(g)}">${esc(g)} 전체</option>` +
+      [...by[g]].sort().map(d => `<option value="d:${esc(g)}|${esc(d)}">${esc(g)} ${esc(d)}</option>`).join("") + `</optgroup>`).join("");
+  }
+  if ([...$("f-region").options].some(o => o.value === keep)) $("f-region").value = keep;
   $("f-type").innerHTML = `<option value="">전체 유형</option>` + types.map(r => `<option>${esc(r)}</option>`).join("");
   $("f-type").hidden = isN;
   $("f-sort").hidden = isN;
@@ -366,12 +395,16 @@ function render(){
   let items = [...(DATA[tab] || [])];
   if (isN) items = items.filter(n => n.source !== "청년안심주택");   // 청년안심주택은 청년임대 탭에서
   const reg = $("f-region").value, typ = $("f-type").value;
-  if (reg) items = items.filter(x => (isN ? x.source : x.region) === reg);
+  if (reg) items = items.filter(x => isN ? x.source === reg
+    : reg.startsWith("f:") ? x.fav === reg.slice(2)
+    : reg.startsWith("g:") ? x.region === reg.slice(2)
+    : reg.startsWith("d:") ? `${x.region}|${x.dong}` === reg.slice(2)
+    : x.region === reg);
   if (typ && !isN) items = items.filter(x => x.htype === typ);
   if ($("f-new").checked) items = items.filter(isNew);
   if (isN && !$("f-all").checked) items = items.filter(x => x.wanted);
   const hiddenOdd = isN || showOdd() ? 0 : items.filter(x => x.odd).length;
-  if (!isN && !showOdd()) items = items.filter(x => !x.odd);
+  if (!isN) items = items.filter(x => showOdd() ? x.odd : !x.odd);
   if (!isN){
     const s = $("f-sort").value;
     const cmp = {
@@ -386,14 +419,79 @@ function render(){
   if (!isN && items.length){
     const ps = items.filter(x => !x.odd).map(priceOf).sort((a,b) => a-b);
     const med = ps[Math.floor(ps.length/2)];
-    const label = tab === "wolse" || !ps.length ? "" : ` · 중간값 ${money(med)}`;
-    $("summary").textContent = `${items.length}건${label}${hiddenOdd ? ` · 이상 거래 ${hiddenOdd}건 숨김` : ""}`;
+    const label = tab === "wolse" || !ps.length || showOdd() ? "" : ` · 중간값 ${money(med)}`;
+    $("summary").textContent = showOdd()
+      ? `⚠️ 이상 거래 ${items.length}건 — 직거래·토지임대부·시세보다 지나치게 싼 거래라 시세 판단에서 빼둔 것들이에요`
+      : `${items.length}건${label}${hiddenOdd ? ` · 이상 거래 ${hiddenOdd}건은 '이상 거래만 보기'에서` : ""}`;
   } else {
     $("summary").textContent = items.length ? `${items.length}건` : "";
   }
+  if (loading){ $("list").innerHTML = `<div class="empty">거래 불러오는 중…</div>`; return; }
+  shown = Math.max(shown, PAGE);
+  const page = items.slice(0, shown);
   $("list").innerHTML = items.length
-    ? items.map(isN ? noticeCard : dealCard).join("")
-    : `<div class="empty">조건에 맞는 항목이 없어요.</div>`;
+    ? page.map(isN ? noticeCard : dealCard).join("") +
+      (items.length > shown ? `<button type="button" class="more" id="more">더 보기 (${shown} / ${items.length}건)</button>` : "")
+    : `<div class="empty">${showOdd() ? "이 조건에는 이상 거래가 없어요." : "조건에 맞는 항목이 없어요."}</div>`;
+  const more = $("more");
+  if (more) more.onclick = () => { shown += PAGE; render(); };
+}
+
+// 📍 지역 선택: 관심 지역(텔레그램 알림 대상) 또는 서울의 구를 골라서 그 구 파일만 불러와요
+const PAGE = 200;
+let shown = PAGE, loading = false;
+let AREA = { mode: "fav", gus: [] };
+try { AREA = Object.assign(AREA, JSON.parse(localStorage.getItem("ha-areas") || "{}")); } catch(e){}
+const dealCache = {};
+function areaLabel(){
+  if (AREA.mode === "fav") return "⭐ 관심 지역";
+  const all = (DATA.areas || []).length;
+  if (AREA.gus.length === all && all) return "서울 전체";
+  const names = (DATA.areas || []).filter(a => AREA.gus.includes(a.code)).map(a => a.gu);
+  return names.length > 3 ? `${names.slice(0, 3).join(", ")} 외 ${names.length - 3}곳` : (names.join(", ") || "선택 안 함");
+}
+function renderAreaPanel(){
+  const kind = ["sale", "jeonse", "wolse"].includes(tab) ? tab : "sale";
+  const favCodes = new Set((DATA.favs || []).map(f => f.code));
+  $("area-btn").textContent = `📍 지역: ${areaLabel()} ▾`;
+  $("area-panel").innerHTML = `<div class="area-presets">
+      <button type="button" data-p="fav" class="${AREA.mode === "fav" ? "on" : ""}">⭐ 관심 지역 (알림 받는 곳)</button>
+      <button type="button" data-p="all" class="${AREA.mode === "gus" && AREA.gus.length === DATA.areas.length ? "on" : ""}">서울 전체</button>
+      <button type="button" data-p="none">선택 해제</button>
+    </div>
+    <div class="meta" style="margin-bottom:8px">구를 고르면 그 구의 거래를 전부 보여줘요. 숫자는 ${{sale:"매매",jeonse:"전세",wolse:"월세"}[kind]} 건수예요.</div>
+    <div class="area-grid">${DATA.areas.map(a => `<label class="${favCodes.has(a.code) ? "fav" : ""}"><input type="checkbox" value="${esc(a.code)}"
+      ${AREA.mode === "gus" && AREA.gus.includes(a.code) ? "checked" : ""}><span class="g">${esc(a.gu)}</span><span class="meta">${a[kind]}${a.new ? ` <span class="nn">+${a.new}</span>` : ""}</span></label>`).join("")}</div>`;
+}
+function setArea(next){
+  AREA = next; try { localStorage.setItem("ha-areas", JSON.stringify(AREA)); } catch(e){}
+  renderAreaPanel(); loadDeals();
+}
+$("area-btn").onclick = () => { $("area-panel").hidden = !$("area-panel").hidden; };
+$("area-panel").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  const p = b.dataset.p;
+  setArea(p === "fav" ? { mode: "fav", gus: [] } : { mode: "gus", gus: p === "all" ? DATA.areas.map(a => a.code) : [] });
+});
+$("area-panel").addEventListener("change", e => {
+  const gus = [...$("area-panel").querySelectorAll(".area-grid input:checked")].map(i => i.value);
+  setArea({ mode: "gus", gus });
+});
+async function loadDeals(){
+  if (!DATA.areas) return;   // 예전 형식 data.json (거래가 안에 들어 있음)
+  const codes = AREA.mode === "fav" ? [...new Set((DATA.favs || []).map(f => f.code))] : AREA.gus.filter(c => DATA.areas.some(a => a.code === c));
+  const ticket = {}; loadDeals.ticket = ticket;
+  loading = true; shown = PAGE; render();
+  const files = await Promise.all(codes.map(c => dealCache[c] || (dealCache[c] =
+    fetch(`deals/${c}.json?v=${encodeURIComponent(DATA.updated)}`).then(r => r.ok ? r.json() : {}).catch(() => { delete dealCache[c]; return {}; }))));
+  if (loadDeals.ticket !== ticket) return;
+  ["sale", "jeonse", "wolse"].forEach(k => {
+    let rs = files.flatMap(f => f[k] || []);
+    if (AREA.mode === "fav") rs = rs.filter(r => r.fav);
+    DATA[k] = rs.sort((a, b) => b.date.localeCompare(a.date));
+  });
+  loading = false;
+  renderHeader(); renderTabs(); fillFilters(); render();
 }
 
 function renderHeader(){
@@ -401,7 +499,7 @@ function renderHeader(){
   if (DATA.demo) $("demo").innerHTML = `<div class="demo">지금 보이는 건 예시 데이터예요. 실제 실행 후 진짜 데이터로 바뀝니다.</div>`;
   const c = DATA.criteria || {};
   const chips = [
-    ["지역", (c.regions || []).map(r => r.split(" (")[0]).join(", ")],
+    ["지역", DATA.areas ? areaLabel() + (AREA.mode === "fav" ? ` (${(c.regions || []).map(r => r.split(" (")[0]).join(", ")})` : "") : (c.regions || []).map(r => r.split(" (")[0]).join(", ")],
     ["유형", (c.house_types || []).join("·")],
     ["면적", c.min_area], ["층", c.min_floor],
     ["매매", c.sale], ["전세", c.jeonse], ["월세", c.wolse],
@@ -428,16 +526,18 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
-["f-region","f-type","f-sort","f-new","f-all"].forEach(id => $(id).addEventListener("change", render));
+["f-region","f-type","f-sort","f-new","f-all"].forEach(id => $(id).addEventListener("change", () => { shown = PAGE; render(); }));
 $("f-odd").addEventListener("change", () => {
   try { localStorage.setItem("ha-odd", showOdd() ? "1" : "0"); } catch(e){}
-  renderTabs(); render();
+  shown = PAGE; renderTabs(); render();
 });
 
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
   if (!TABS.some(t => t.key === tab)) tab = "sale";
+  if (DATA.areas){ $("area-btn").hidden = false; renderAreaPanel(); }
   renderHeader(); renderTabs(); fillFilters(); render();
+  loadDeals();
 }).catch(() => { $("updated").textContent = "데이터를 불러오지 못했어요. 아직 첫 실행 전일 수 있어요."; });
 </script>
 </body>

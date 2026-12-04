@@ -35,7 +35,7 @@
     return `${r.deposit.toLocaleString()}/${r.rent}`;
   }
   // "서울대입구·낙성대 (관악구)" → 괄호 안의 구 이름만 사용
-  function guOf(r) { const m = /\((\S+구)/.exec(r.region || ""); return m ? m[1] : ""; }
+  function guOf(r) { if (r.gu) return r.gu; const m = /\((\S+구)/.exec(r.region || ""); return m ? m[1] : ""; }
   function addrOf(r) { return `서울 ${guOf(r)} ${r.dong} ${r.jibun || ""}`.replace(/\s+/g, " ").trim(); }
 
   function distM(a, b) {
@@ -122,12 +122,13 @@
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  const MAX_PINS = 500;
   function groups(DATA) {
     const kinds = state.kind ? [state.kind] : ["sale", "jeonse", "wolse"];
     const showOdd = window.HA_SHOW_ODD ? window.HA_SHOW_ODD() : false;
     const items = kinds.flatMap(k => DATA[k] || [])
       .filter(r => !state.htype || r.htype === state.htype)
-      .filter(r => showOdd || !r.odd);
+      .filter(r => showOdd ? r.odd : !r.odd);
     const by = {};
     items.forEach(r => { const a = addrOf(r) + "|" + r.name; (by[a] = by[a] || { items: [] }).items.push(r); });
     Object.values(by).forEach(g => g.items.sort((a, b) => b.date.localeCompare(a.date)));
@@ -137,7 +138,9 @@
   async function plot(DATA) {
     const status = document.getElementById("map-status");
     clusterer.clear();
-    const gs = groups(DATA);
+    let gs = groups(DATA);
+    const total = gs.length;
+    if (gs.length > MAX_PINS) gs = gs.sort((a, b) => b.items[0].date.localeCompare(a.items[0].date)).slice(0, MAX_PINS);
     status.textContent = `위치 찾는 중… 0/${gs.length}`;
     await pool(gs, 6, async g => {
       const ll = await geocode(g.items[0]);
@@ -153,7 +156,8 @@
       el.onclick = () => showDetail(g);
       return new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(g.lat, g.lng), content: el, yAnchor: 1 });
     }));
-    status.textContent = `${ok.length}곳 표시${gs.length - ok.length ? ` (위치 못 찾음 ${gs.length - ok.length})` : ""} · 가격표를 누르면 출근 경로를 볼 수 있어요`;
+    if (ok.length) { const bd = new kakao.maps.LatLngBounds(); ok.forEach(g => bd.extend(new kakao.maps.LatLng(g.lat, g.lng))); map.setBounds(bd); }
+    status.textContent = `${ok.length}곳 표시${gs.length - ok.length ? ` (위치 못 찾음 ${gs.length - ok.length})` : ""}${total > MAX_PINS ? ` · 너무 많아서 최근 ${MAX_PINS}곳만 (지역을 좁혀보세요)` : ""} · 가격표를 누르면 출근 경로를 볼 수 있어요`;
   }
 
   window.renderMap = async function (DATA, listEl, summaryEl) {
@@ -168,7 +172,7 @@
       <div class="filters">
         <select id="m-kind"><option value="sale">매매</option><option value="jeonse">전세</option><option value="wolse">월세</option><option value="">전체</option></select>
         <select id="m-type"><option value="">전체 유형</option>${types.map(t => `<option>${esc(t)}</option>`).join("")}</select>
-        <label class="toggle"><input type="checkbox" id="m-odd"> ⚠️ 이상 거래 보기</label>
+        <label class="toggle"><input type="checkbox" id="m-odd"> ⚠️ 이상 거래만 보기</label>
       </div>
       <p class="summary" id="map-status">지도 불러오는 중…</p>
       <div id="hmap"></div>

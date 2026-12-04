@@ -33,6 +33,17 @@ CONFIG_PATH = ROOT / "config.toml"
 SECRETS_PATH = ROOT / "secrets.local.toml"
 SEEN_PATH = ROOT / "data" / "seen.json"
 SITE_DATA_PATH = ROOT / "docs" / "data.json"
+DEALS_DIR = ROOT / "docs" / "deals"          # 구별 실거래 파일 (웹사이트가 고른 구만 불러와요)
+
+# 서울 25개 구 (법정동 코드 앞 5자리)
+SEOUL_GU = {
+    "11110": "종로구", "11140": "중구", "11170": "용산구", "11200": "성동구", "11215": "광진구",
+    "11230": "동대문구", "11260": "중랑구", "11290": "성북구", "11305": "강북구", "11320": "도봉구",
+    "11350": "노원구", "11380": "은평구", "11410": "서대문구", "11440": "마포구", "11470": "양천구",
+    "11500": "강서구", "11530": "구로구", "11545": "금천구", "11560": "영등포구", "11590": "동작구",
+    "11620": "관악구", "11650": "서초구", "11680": "강남구", "11710": "송파구", "11740": "강동구",
+}
+DEAL_PREFIXES = ("sale|", "jeonse|", "wolse|")
 
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = "house-alert/1.0 (personal use)"
@@ -159,9 +170,18 @@ def recent_months(n: int) -> list[str]:
     return out
 
 
-def to_record(item: ET.Element, htype: str, deal: str, name_fields: list[str], region: dict) -> dict | None:
+def fav_of(code: str, dong: str, cfg: dict) -> str:
+    """관심 지역(config의 [[regions]])에 들어가면 그 이름, 아니면 빈 문자열"""
+    for r in cfg["regions"]:
+        if r["code"] == code and any(dong.startswith(d) for d in r["dongs"]):
+            return r["name"]
+    return ""
+
+
+def to_record(item: ET.Element, htype: str, deal: str, name_fields: list[str], region: dict, cfg: dict) -> dict | None:
     dong = _txt(item, "umdNm")
-    if not any(dong.startswith(d) for d in region["dongs"]):
+    fav = fav_of(region["code"], dong, cfg)
+    if not fav and not region.get("all"):
         return None
     if _txt(item, "cdealType") == "O":  # 계약 해제된 거래
         return None
@@ -170,7 +190,10 @@ def to_record(item: ET.Element, htype: str, deal: str, name_fields: list[str], r
     y, mo, d = _txt(item, "dealYear"), _txt(item, "dealMonth"), _txt(item, "dealDay")
     rec = {
         "htype": htype,
-        "region": region["name"],
+        "region": region["gu"],
+        "gu": region["gu"],
+        "code": region["code"],
+        "fav": fav,
         "dong": dong,
         "name": _txt(item, *name_fields) or "(이름 없음)",
         "jibun": _txt(item, "jibun"),
@@ -260,6 +283,18 @@ def flag_odd(deals: list[dict]) -> None:
                 r["odd"] = True
 
 
+def seoul_all(cfg: dict) -> bool:
+    return bool(cfg.get("seoul", {}).get("all"))
+
+
+def deal_regions(cfg: dict) -> list[dict]:
+    """수집할 구 목록. 서울 전체면 25개 구, 아니면 관심 지역의 구만."""
+    if seoul_all(cfg):
+        return [{"code": c, "gu": g, "all": True} for c, g in SEOUL_GU.items()]
+    codes = dict.fromkeys(r["code"] for r in cfg["regions"])
+    return [{"code": c, "gu": SEOUL_GU.get(c, c)} for c in codes]
+
+
 def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
     want_trade = cfg["sale"]["enabled"]
     want_rent = cfg["jeonse"]["enabled"] or cfg["wolse"]["enabled"]
@@ -272,16 +307,16 @@ def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
             continue
         if (deal == "trade" and not want_trade) or (deal == "rent" and not want_rent):
             continue
-        for region in cfg["regions"]:
+        for region in deal_regions(cfg):
             for ym in months:
                 try:
                     items = molit_fetch(key, path, region["code"], ym)
                     calls += 1
                 except Exception as e:
-                    errors.append(f"{htype} {'매매' if deal == 'trade' else '전월세'} {region['name']} {ym}: {e}")
+                    errors.append(f"{htype} {'매매' if deal == 'trade' else '전월세'} {region['gu']} {ym}: {e}")
                     continue
                 for it in items:
-                    rec = to_record(it, htype, deal, name_fields, region)
+                    rec = to_record(it, htype, deal, name_fields, region, cfg)
                     if rec and passes(rec, cfg):
                         out[rec["id"]] = rec
                 time.sleep(0.2)
@@ -660,7 +695,9 @@ def build_message(new: dict[str, list], secrets: dict, cfg: dict, status: dict, 
         if not any_new:
             lines.append("오늘은 조건에 맞는 새 항목이 없어요.")
         if new.get("odd"):
-            lines += ["", f"<i>직거래·시세 대비 지나치게 싼 거래 {len(new['odd'])}건은 알림에서 뺐어요 (웹사이트에서 '이상 거래 보기'로 확인)</i>"]
+            lines += ["", f"<i>직거래·시세 대비 지나치게 싼 거래 {len(new['odd'])}건은 알림에서 뺐어요 (웹사이트에서 '이상 거래만 보기'로 확인)</i>"]
+        if new.get("elsewhere"):
+            lines += ["", f"<i>관심 지역 밖 서울 신규 거래 {new['elsewhere']}건은 웹사이트에서 지역을 골라 보세요</i>"]
     errs = [f"{k}: {v.get('error_count', 1)}건 오류" for k, v in status.items() if not v.get("ok")]
     if errs:
         lines += ["", "⚠️ 일부 수집 실패 — " + ", ".join(errs)]
@@ -690,6 +727,7 @@ def criteria_summary(cfg: dict) -> dict:
     c = cfg["common"]
     return {
         "regions": [r["name"] for r in cfg["regions"]],
+        "seoul_all": seoul_all(cfg),
         "house_types": c["house_types"],
         "min_area": f"전용 {c['min_area_m2']}㎡ (약 {c['min_area_m2'] / 3.3058:.0f}평) 이상",
         "min_floor": f"{c['min_floor']}층 이상",
@@ -698,6 +736,46 @@ def criteria_summary(cfg: dict) -> dict:
         "wolse": f"보증금 {money(cfg['wolse']['max_deposit'])} / 월 {cfg['wolse']['max_rent']} 이하" if cfg["wolse"]["enabled"] else "끔",
         "months_back": c["months_back"],
     }
+
+
+def save_deal_files(deals: list[dict], today: str) -> list[dict]:
+    """구별 파일 docs/deals/<코드>.json 저장 (한 줄에 한 건이라 변경 기록이 작아요). 구 목록·건수를 돌려줘요."""
+    DEALS_DIR.mkdir(parents=True, exist_ok=True)
+    by_code: dict[str, list[dict]] = {}
+    for r in deals:
+        by_code.setdefault(r.get("code") or "", []).append(r)
+    by_code.pop("", None)
+    for f in DEALS_DIR.glob("*.json"):
+        if f.stem not in by_code:
+            f.unlink()
+    areas = []
+    for code in sorted(by_code, key=lambda c: SEOUL_GU.get(c, c)):
+        rs = by_code[code]
+        parts = []
+        for k in ("sale", "jeonse", "wolse"):
+            ks = sorted((r for r in rs if r["kind"] == k), key=lambda r: (r["date"], r["id"]), reverse=True)
+            body = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in ks)
+            parts.append(f'"{k}":[\n{body}\n]' if body else f'"{k}":[]')
+        (DEALS_DIR / f"{code}.json").write_text("{" + ",\n".join(parts) + "}\n", encoding="utf-8")
+        cnt = {k: sum(1 for r in rs if r["kind"] == k and not r.get("odd")) for k in ("sale", "jeonse", "wolse")}
+        cnt["new"] = sum(1 for r in rs if r.get("first_seen") == today and not r.get("odd"))
+        areas.append({"code": code, "gu": SEOUL_GU.get(code, code), **cnt})
+    return areas
+
+
+def load_prev_deals(prev: dict) -> list[dict]:
+    """수집이 통째로 실패한 날엔 어제 데이터를 그대로 보여줘요."""
+    if prev.get("sale") or prev.get("jeonse") or prev.get("wolse"):   # 예전 형식
+        rs = prev.get("sale", []) + prev.get("jeonse", []) + prev.get("wolse", [])
+        for r in rs:   # 예전 기록엔 구 코드가 없어서 id에서 꺼내요 (kind|유형|코드|…)
+            code = r.get("code") or r["id"].split("|")[2]
+            r.update(code=code, gu=SEOUL_GU.get(code, code), region=SEOUL_GU.get(code, code), fav=r.get("fav", r.get("region", "")))
+        return rs
+    out = []
+    for f in DEALS_DIR.glob("*.json"):
+        d = load_json(f, {})
+        out += d.get("sale", []) + d.get("jeonse", []) + d.get("wolse", [])
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -769,7 +847,7 @@ def run(send_telegram: bool = True) -> None:
     # 수집에 실패한 출처의 기존 데이터는 웹사이트에서 유지
     prev = load_json(SITE_DATA_PATH, {})
     if not status.get("실거래가", {}).get("calls") and prev and not prev.get("demo"):
-        deals = prev.get("sale", []) + prev.get("jeonse", []) + prev.get("wolse", [])
+        deals = load_prev_deals(prev)
     for src in ("LH", "SH", "청년안심주택"):
         if src in status and not status[src]["ok"] and prev and not prev.get("demo"):
             notices += [n for n in prev.get("notices", []) if n["source"] == src]
@@ -793,9 +871,18 @@ def run(send_telegram: bool = True) -> None:
         if a["id"] not in seen:
             seen[a["id"]] = mark
             new["auctions"].append(a)
+    # 서울 전체 수집을 처음 켠 날: 관심 지역 밖 거래는 전부 NEW가 되지 않게 조용히 기록
+    quiet_all = seoul_all(cfg) and "__seoul_all__" not in seen
+    if seoul_all(cfg):
+        seen["__seoul_all__"] = today
+    new["elsewhere"] = 0
     for r in deals:
         r["first_seen"] = seen.get(r["id"], mark)
         if r["id"] not in seen:
+            if not r.get("fav"):
+                seen[r["id"]] = r["first_seen"] = (yesterday if quiet_all else mark)
+                new["elsewhere"] += 0 if quiet_all else (not r["odd"])
+                continue
             seen[r["id"]] = mark
             new["odd" if r["odd"] else r["kind"]].append(r)
     for n in notices:
@@ -806,19 +893,23 @@ def run(send_telegram: bool = True) -> None:
             if n["wanted"]:
                 new["notices"].append(n)
 
-    # 오래된 seen 정리 (1년)
+    # 오래된 seen 정리 (공고·공매 1년, 실거래는 수집 기간이 지나면 다시 안 나오니 150일)
     cutoff = (now - dt.timedelta(days=365)).strftime("%Y-%m-%d")
-    seen = {k: v for k, v in seen.items() if v >= cutoff}
+    cutoff_deal = (now - dt.timedelta(days=150)).strftime("%Y-%m-%d")
+    seen = {k: v for k, v in seen.items()
+            if v >= (cutoff_deal if k.startswith(DEAL_PREFIXES) else cutoff) or k.startswith("__")}
 
     by_kind = {k: sorted([r for r in deals if r["kind"] == k], key=lambda r: r["date"], reverse=True)
                for k in ("sale", "jeonse", "wolse")}
+    areas = save_deal_files(deals, today)
     notices.sort(key=lambda n: n.get("date", ""), reverse=True)
     site_data = {
         "updated": now.strftime("%Y-%m-%d %H:%M"),
         "today": today,
         "criteria": criteria_summary(cfg),
         "status": status,
-        **by_kind,
+        "areas": areas,
+        "favs": [{"name": r["name"], "code": r["code"]} for r in cfg["regions"]],
         "notices": notices,
         "auctions": auctions,
         "auction_enabled": bool(cfg.get("auction", {}).get("enabled")),
@@ -826,7 +917,7 @@ def run(send_telegram: bool = True) -> None:
     save_json(SITE_DATA_PATH, site_data)
     save_json(SEEN_PATH, seen)
 
-    totals = {k: len(v) for k, v in by_kind.items()}
+    totals = {k: sum(1 for r in v if r.get("fav")) for k, v in by_kind.items()}
     totals["notices"] = sum(1 for n in notices if n["wanted"])
     print(f"[완료] 매매 {totals['sale']} · 전세 {totals['jeonse']} · 월세 {totals['wolse']} · 공고 {len(notices)}"
           f" · 공매 {len(auctions)}"
