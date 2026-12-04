@@ -161,6 +161,9 @@ select,.toggle{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var
 .area-grid input{width:16px;height:16px;flex:none}
 .area-grid .meta{margin-left:auto;font-size:12px}
 .area-grid .nn{color:var(--new);font-weight:700;font-size:11px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.price-grid fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.price-grid legend{font-weight:700;font-size:13px;padding:0 4px}
 .more{grid-column:1/-1;justify-self:center;font:inherit;font-size:14px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .status{margin-top:36px;font-size:12px;color:var(--muted)}
 .status .bad{color:var(--warn)}
@@ -176,8 +179,9 @@ footer{margin-top:24px;font-size:12px;color:var(--muted)}
     <div class="sub" id="updated">불러오는 중…</div>
     <div id="demo"></div>
     <div class="criteria" id="criteria"></div>
-    <button class="fin-open" id="fin-open" type="button">💰 내 자금 설정</button><button class="area-btn" id="area-btn" type="button" hidden>📍 지역</button>
+    <button class="fin-open" id="fin-open" type="button">💰 내 자금 설정</button><button class="area-btn" id="area-btn" type="button" hidden>📍 지역</button><button class="area-btn" id="price-btn" type="button" hidden>💵 가격</button>
     <div class="area-panel" id="area-panel" hidden></div>
+    <div class="area-panel" id="price-panel" hidden></div>
   </header>
 
   <nav class="tabs" role="tablist" id="tabs"></nav>
@@ -225,8 +229,48 @@ const STATIONS = [
   {name:"서울대입구역", lat:37.48122, lon:126.95270, note:"2호선 · 강남 직통"},
   {name:"당산역", lat:37.53438, lon:126.90254, note:"2·9호선 · 여의도 가까움"},
 ];
-function naverLand(path, types, trade, s){
-  return `https://new.land.naver.com/${path}?ms=${s.lat},${s.lon},16&a=${types}&b=${trade}&e=RETAIL`;
+// 네이버부동산 지도 링크 (f/g = 가격 최소/최대, 만원 — 지금 고른 가격 조건을 그대로 넣어요)
+function naverLand(path, types, trade, s, zoom){
+  const P = PRICE || {};
+  const pr = trade === "A1" ? `&f=${P.sale_min || ""}&g=${P.sale_max || ""}`
+    : trade === "B1" ? `&g=${P.jeonse_max || ""}` : trade === "B2" ? `&g=${P.wolse_max_deposit || ""}` : "";
+  return `https://new.land.naver.com/${path}?ms=${s.lat},${s.lon},${zoom || 16}&a=${types}&b=${trade}&e=RETAIL${pr}`;
+}
+function naverLinks(s, zoom){
+  const L = (href, label) => `<a target="_blank" rel="noopener" href="${href}">${label}</a>`;
+  return `<div class="links">
+      ${L(naverLand("complexes","APT:OPST","A1",s,zoom), "아파트·오피 매매")}
+      ${L(naverLand("houses","VL","A1",s,zoom), "빌라 매매")}
+      ${L(naverLand("complexes","APT:OPST","B1",s,zoom), "아파트·오피 전세")}
+      ${L(naverLand("houses","VL","B1",s,zoom), "빌라 전세")}
+      ${L(naverLand("complexes","APT:OPST","B2",s,zoom), "아파트·오피 월세")}
+      ${L(naverLand("houses","VL","B2",s,zoom), "빌라 월세")}
+    </div>`;
+}
+// 구청 위치 (구 단위 매물 바로가기 지도 중심)
+const GU_CENTER = {"11110":[37.5735,126.9790],"11140":[37.5641,126.9979],"11170":[37.5324,126.9906],"11200":[37.5634,127.0369],
+  "11215":[37.5385,127.0823],"11230":[37.5744,127.0400],"11260":[37.6066,127.0927],"11290":[37.5894,127.0167],"11305":[37.6397,127.0257],
+  "11320":[37.6688,127.0471],"11350":[37.6542,127.0568],"11380":[37.6027,126.9291],"11410":[37.5791,126.9368],"11440":[37.5663,126.9019],
+  "11470":[37.5170,126.8664],"11500":[37.5509,126.8495],"11530":[37.4955,126.8875],"11545":[37.4569,126.8955],"11560":[37.5264,126.8962],
+  "11590":[37.5124,126.9393],"11620":[37.4784,126.9516],"11650":[37.4837,127.0324],"11680":[37.5172,127.0473],"11710":[37.5145,127.1059],
+  "11740":[37.5301,127.1238]};
+function guCard(a){
+  const c = GU_CENTER[a.code]; if (!c) return "";
+  const s = {lat:c[0], lon:c[1]};
+  const L = (href, label) => `<a target="_blank" rel="noopener" href="${href}">${label}</a>`;
+  return `<article class="card">
+    <div class="row1"><span class="price">${esc(a.gu)}</span></div>
+    <div class="meta">최근 실거래 매매 ${a.sale} · 전세 ${a.jeonse} · 월세 ${a.wolse}건</div>
+    <div class="group-label">네이버부동산 (구청 주변 지도로 열림 · 지도를 옮겨 보세요)</div>
+    ${naverLinks(s, 14)}
+    <div class="group-label">주변 확인</div>
+    <div class="links">
+      ${L(`https://map.naver.com/p/search/${encodeURIComponent(a.gu + " 부동산")}`, "중개사무소")}
+      ${L("https://hogangnono.com/", "호갱노노")}
+      ${L("https://www.zigbang.com/home/villa/map", "직방 빌라")}
+      ${L("https://www.dabangapp.com/map/onetwo", "다방")}
+    </div>
+  </article>`;
 }
 function stationCard(s){
   const q = encodeURIComponent(s.name);
@@ -235,12 +279,7 @@ function stationCard(s){
     <div class="row1"><span class="price">${esc(s.name)}</span></div>
     <div class="meta">${esc(s.note)}</div>
     <div class="group-label">네이버부동산 (역 주변 지도로 바로 열림)</div>
-    <div class="links">
-      ${L(naverLand("complexes","APT:OPST","A1",s), "아파트·오피스텔 매매")}
-      ${L(naverLand("houses","VL","A1",s), "빌라 매매")}
-      ${L(naverLand("complexes","APT:OPST","B1:B2",s), "아파트·오피스텔 전월세")}
-      ${L(naverLand("houses","VL","B1:B2",s), "빌라 전월세")}
-    </div>
+    ${naverLinks(s, 16)}
     <div class="group-label">다른 앱 (열고 "${esc(s.name)}" 검색)</div>
     <div class="links">
       ${L("https://hogangnono.com/", "호갱노노 (아파트)")}
@@ -388,8 +427,9 @@ function render(){
   if (tab === "youth"){ if (window.renderYouth) renderYouth(DATA, $("list"), $("summary")); return; }
   if (tab === "auction"){ if (window.renderAuction) renderAuction(DATA, $("list"), $("summary")); return; }
   if (tab === "links"){
-    $("summary").textContent = "매일 알림 받고 → 역별 버튼으로 지금 나와 있는 매물 확인. 처음 한 번은 각 사이트에서 가격·면적 필터를 맞춰두세요.";
-    $("list").innerHTML = STATIONS.map(stationCard).join("");
+    const gus = DATA.areas && AREA.mode === "gus" ? DATA.areas.filter(a => AREA.gus.includes(a.code)) : null;
+    $("summary").textContent = `${gus ? "고른 구" : "관심 지역 역"} 주변 매물을 바로 열어요. 네이버부동산은 지금 고른 가격(${priceLabel()})이 적용돼서 열려요. 면적은 사이트에서 한 번 맞춰주세요.`;
+    $("list").innerHTML = gus ? (gus.length ? gus.map(guCard).join("") : `<div class="empty">📍 지역에서 구를 골라주세요.</div>`) : STATIONS.map(stationCard).join("");
     return;
   }
   const isN = tab === "notices";
@@ -436,6 +476,57 @@ function render(){
   const more = $("more");
   if (more) more.onclick = () => { shown += PAGE; render(); };
 }
+
+// 💵 가격: 알림 조건이 기본, 수집 범위(price_range) 안에서 넓혀 볼 수 있어요
+const RAW = {};
+let PRICE = null;
+const PKEYS = ["sale_min","sale_max","jeonse_max","wolse_max_deposit","wolse_max_rent"];
+function initPrice(){
+  const c = DATA.criteria || {};
+  const def = c.price_alert || null;
+  if (!def) return;
+  PRICE = { ...def };
+  try { const sv = JSON.parse(localStorage.getItem("ha-price") || "null"); if (sv) PKEYS.forEach(k => { if (+sv[k]) PRICE[k] = +sv[k]; }); } catch(e){}
+  const rg = c.price_range || def;
+  PRICE.sale_min = Math.max(PRICE.sale_min, rg.sale_min); PRICE.sale_max = Math.min(PRICE.sale_max, rg.sale_max);
+  ["jeonse_max","wolse_max_deposit","wolse_max_rent"].forEach(k => PRICE[k] = Math.min(PRICE[k], rg[k]));
+}
+function priceLabel(){
+  if (!PRICE) return "알림 조건";
+  return `매매 ${money(PRICE.sale_min)}~${money(PRICE.sale_max)} · 전세 ~${money(PRICE.jeonse_max)} · 월세 ${money(PRICE.wolse_max_deposit)}/${PRICE.wolse_max_rent}`;
+}
+const priceOk = r => !PRICE ? true : r.kind === "sale" ? r.price >= PRICE.sale_min && r.price <= PRICE.sale_max
+  : r.kind === "jeonse" ? r.deposit <= PRICE.jeonse_max : r.deposit <= PRICE.wolse_max_deposit && r.rent <= PRICE.wolse_max_rent;
+function applyPrice(){ ["sale","jeonse","wolse"].forEach(k => { if (RAW[k]) DATA[k] = RAW[k].filter(priceOk); }); }
+function opts(lo, hi, step, extra){
+  const v = new Set(extra.filter(x => x >= lo && x <= hi));
+  for (let x = Math.ceil(lo / step) * step; x <= hi; x += step) v.add(x);
+  v.add(lo); v.add(hi);
+  return [...v].sort((a, b) => a - b);
+}
+function renderPricePanel(){
+  if (!PRICE) return;
+  const c = DATA.criteria, rg = c.price_range || c.price_alert, al = c.price_alert;
+  const sel = (k, list, fmt) => `<select data-pk="${k}">${list.map(v => `<option value="${v}" ${v === PRICE[k] ? "selected" : ""}>${fmt(v)}</option>`).join("")}</select>`;
+  const m = v => money(v);
+  $("price-btn").textContent = `💵 가격 ▾`;
+  $("price-panel").innerHTML = `<div class="price-grid">
+    <fieldset><legend>매매</legend>${sel("sale_min", opts(rg.sale_min, rg.sale_max, 5000, [al.sale_min, al.sale_max]), m)} ~ ${sel("sale_max", opts(rg.sale_min, rg.sale_max, 5000, [al.sale_min, al.sale_max]), m)}</fieldset>
+    <fieldset><legend>전세 보증금</legend>${sel("jeonse_max", opts(5000, rg.jeonse_max, 2500, [al.jeonse_max]), m)} 이하</fieldset>
+    <fieldset><legend>월세</legend>보증금 ${sel("wolse_max_deposit", opts(500, rg.wolse_max_deposit, 1000, [500, 1000, al.wolse_max_deposit]), m)} · 월 ${sel("wolse_max_rent", opts(30, rg.wolse_max_rent, 10, [al.wolse_max_rent]), v => v)} 이하</fieldset>
+  </div>
+  <div class="area-presets" style="margin:10px 0 0"><button type="button" id="price-reset">🔔 알림 조건으로 (${esc(priceLabelOf(al))})</button></div>
+  <div class="meta" style="margin-top:6px">텔레그램 알림은 알림 조건(config.toml)에 맞는 거래만 와요. 여기서는 ${esc(priceLabelOf(rg))} 범위까지 볼 수 있어요.</div>`;
+}
+function priceLabelOf(P){ return `매매 ${money(P.sale_min)}~${money(P.sale_max)} · 전세 ~${money(P.jeonse_max)} · 월세 ${money(P.wolse_max_deposit)}/${P.wolse_max_rent}`; }
+function priceChanged(){
+  if (PRICE.sale_min > PRICE.sale_max) [PRICE.sale_min, PRICE.sale_max] = [PRICE.sale_max, PRICE.sale_min];
+  try { localStorage.setItem("ha-price", JSON.stringify(PRICE)); } catch(e){}
+  applyPrice(); shown = PAGE; renderPricePanel(); renderHeader(); renderTabs(); fillFilters(); render();
+}
+$("price-btn").onclick = () => { $("price-panel").hidden = !$("price-panel").hidden; };
+$("price-panel").addEventListener("change", e => { const k = e.target.dataset.pk; if (!k) return; PRICE[k] = +e.target.value; priceChanged(); });
+$("price-panel").addEventListener("click", e => { if (e.target.id !== "price-reset") return; PRICE = { ...DATA.criteria.price_alert }; priceChanged(); });
 
 // 📍 지역 선택: 관심 지역(텔레그램 알림 대상) 또는 서울의 구를 골라서 그 구 파일만 불러와요
 const PAGE = 200;
@@ -488,8 +579,9 @@ async function loadDeals(){
   ["sale", "jeonse", "wolse"].forEach(k => {
     let rs = files.flatMap(f => f[k] || []);
     if (AREA.mode === "fav") rs = rs.filter(r => r.fav);
-    DATA[k] = rs.sort((a, b) => b.date.localeCompare(a.date));
+    RAW[k] = rs.sort((a, b) => b.date.localeCompare(a.date));
   });
+  applyPrice();
   loading = false;
   renderHeader(); renderTabs(); fillFilters(); render();
 }
@@ -502,7 +594,8 @@ function renderHeader(){
     ["지역", DATA.areas ? areaLabel() + (AREA.mode === "fav" ? ` (${(c.regions || []).map(r => r.split(" (")[0]).join(", ")})` : "") : (c.regions || []).map(r => r.split(" (")[0]).join(", ")],
     ["유형", (c.house_types || []).join("·")],
     ["면적", c.min_area], ["층", c.min_floor],
-    ["매매", c.sale], ["전세", c.jeonse], ["월세", c.wolse],
+    ...(PRICE ? [["매매", `${money(PRICE.sale_min)} ~ ${money(PRICE.sale_max)}`], ["전세", `보증금 ${money(PRICE.jeonse_max)} 이하`],
+      ["월세", `보증금 ${money(PRICE.wolse_max_deposit)} / 월 ${PRICE.wolse_max_rent} 이하`]] : [["매매", c.sale], ["전세", c.jeonse], ["월세", c.wolse]]),
   ].filter(x => x[1]);
   $("criteria").innerHTML = chips.map(([k,v]) => `<span class="chip">${k} <b>${esc(v)}</b></span>`).join("");
   const st = Object.entries(DATA.status || {});
@@ -536,6 +629,10 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d;
   if (!TABS.some(t => t.key === tab)) tab = "sale";
   if (DATA.areas){ $("area-btn").hidden = false; renderAreaPanel(); }
+  initPrice();
+  if (PRICE){ $("price-btn").hidden = false; renderPricePanel(); }
+  if (!DATA.areas) ["sale","jeonse","wolse"].forEach(k => RAW[k] = DATA[k] || []);
+  applyPrice();
   renderHeader(); renderTabs(); fillFilters(); render();
   loadDeals();
 }).catch(() => { $("updated").textContent = "데이터를 불러오지 못했어요. 아직 첫 실행 전일 수 있어요."; });

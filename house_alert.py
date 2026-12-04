@@ -220,21 +220,49 @@ def to_record(item: ET.Element, htype: str, deal: str, name_fields: list[str], r
     return rec
 
 
-def passes(rec: dict, cfg: dict) -> bool:
+def price_range(cfg: dict) -> dict:
+    """웹사이트용 수집 가격 범위. [collect]가 없으면 알림 조건과 같아요. 알림 조건보다 좁아지지는 않아요."""
+    col = cfg.get("collect", {})
+    s, j, w = cfg["sale"], cfg["jeonse"], cfg["wolse"]
+    return {
+        "sale_min": min(col.get("sale_min", s["min_price"]), s["min_price"]),
+        "sale_max": max(col.get("sale_max", s["max_price"]), s["max_price"]),
+        "jeonse_max": max(col.get("jeonse_max", j["max_deposit"]), j["max_deposit"]),
+        "wolse_max_deposit": max(col.get("wolse_max_deposit", w["max_deposit"]), w["max_deposit"]),
+        "wolse_max_rent": max(col.get("wolse_max_rent", w["max_rent"]), w["max_rent"]),
+    }
+
+
+def wide(cfg: dict) -> bool:
+    s, j, w = cfg["sale"], cfg["jeonse"], cfg["wolse"]
+    return price_range(cfg) != {"sale_min": s["min_price"], "sale_max": s["max_price"], "jeonse_max": j["max_deposit"],
+                                "wolse_max_deposit": w["max_deposit"], "wolse_max_rent": w["max_rent"]}
+
+
+def passes(rec: dict, cfg: dict, collect: bool = False) -> bool:
+    """collect=True 이면 웹사이트용 넓은 가격 범위, 아니면 알림 조건"""
     c = cfg["common"]
     if rec["area"] < c["min_area_m2"]:
         return False
     if rec["floor"] is None or rec["floor"] < c["min_floor"]:
         return False
     k = rec["kind"]
+    if not cfg[k]["enabled"]:
+        return False
+    if collect:
+        pr = price_range(cfg)
+        if k == "sale":
+            return pr["sale_min"] <= rec["price"] <= pr["sale_max"]
+        if k == "jeonse":
+            return rec["deposit"] <= pr["jeonse_max"]
+        return rec["deposit"] <= pr["wolse_max_deposit"] and rec["rent"] <= pr["wolse_max_rent"]
     if k == "sale":
         s = cfg["sale"]
-        return s["enabled"] and s["min_price"] <= rec["price"] <= s["max_price"]
+        return s["min_price"] <= rec["price"] <= s["max_price"]
     if k == "jeonse":
-        s = cfg["jeonse"]
-        return s["enabled"] and rec["deposit"] <= s["max_deposit"]
+        return rec["deposit"] <= cfg["jeonse"]["max_deposit"]
     s = cfg["wolse"]
-    return s["enabled"] and rec["deposit"] <= s["max_deposit"] and rec["rent"] <= s["max_rent"]
+    return rec["deposit"] <= s["max_deposit"] and rec["rent"] <= s["max_rent"]
 
 
 # 같은 지역·유형 평당가 중간값 대비 이 비율 미만이면 '시세 대비 낮음'.
@@ -317,7 +345,8 @@ def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
                     continue
                 for it in items:
                     rec = to_record(it, htype, deal, name_fields, region, cfg)
-                    if rec and passes(rec, cfg):
+                    if rec and passes(rec, cfg, collect=True):
+                        rec["match"] = passes(rec, cfg)   # 알림 가격 조건에 맞는지
                         out[rec["id"]] = rec
                 time.sleep(0.2)
     status["실거래가"] = {"ok": not errors, "calls": calls, "errors": errors[:10],
@@ -728,6 +757,10 @@ def criteria_summary(cfg: dict) -> dict:
     return {
         "regions": [r["name"] for r in cfg["regions"]],
         "seoul_all": seoul_all(cfg),
+        "price_alert": {"sale_min": cfg["sale"]["min_price"], "sale_max": cfg["sale"]["max_price"],
+                        "jeonse_max": cfg["jeonse"]["max_deposit"], "wolse_max_deposit": cfg["wolse"]["max_deposit"],
+                        "wolse_max_rent": cfg["wolse"]["max_rent"]},
+        "price_range": price_range(cfg),
         "house_types": c["house_types"],
         "min_area": f"전용 {c['min_area_m2']}㎡ (약 {c['min_area_m2'] / 3.3058:.0f}평) 이상",
         "min_floor": f"{c['min_floor']}층 이상",
@@ -875,13 +908,19 @@ def run(send_telegram: bool = True) -> None:
     quiet_all = seoul_all(cfg) and "__seoul_all__" not in seen
     if seoul_all(cfg):
         seen["__seoul_all__"] = today
+    # 가격 범위를 처음 넓힌 날: 알림 조건 밖 거래도 조용히 기록
+    quiet_wide = wide(cfg) and "__wide__" not in seen
+    if wide(cfg):
+        seen["__wide__"] = today
     new["elsewhere"] = 0
     for r in deals:
         r["first_seen"] = seen.get(r["id"], mark)
+        r.setdefault("match", True)
         if r["id"] not in seen:
-            if not r.get("fav"):
-                seen[r["id"]] = r["first_seen"] = (yesterday if quiet_all else mark)
-                new["elsewhere"] += 0 if quiet_all else (not r["odd"])
+            if not r.get("fav") or not r["match"]:
+                quiet = quiet_wide or (quiet_all and not r.get("fav"))
+                seen[r["id"]] = r["first_seen"] = (yesterday if quiet else mark)
+                new["elsewhere"] += int(not quiet and r["match"] and not r["odd"])
                 continue
             seen[r["id"]] = mark
             new["odd" if r["odd"] else r["kind"]].append(r)
@@ -917,7 +956,7 @@ def run(send_telegram: bool = True) -> None:
     save_json(SITE_DATA_PATH, site_data)
     save_json(SEEN_PATH, seen)
 
-    totals = {k: sum(1 for r in v if r.get("fav")) for k, v in by_kind.items()}
+    totals = {k: sum(1 for r in v if r.get("fav") and r.get("match", True)) for k, v in by_kind.items()}
     totals["notices"] = sum(1 for n in notices if n["wanted"])
     print(f"[완료] 매매 {totals['sale']} · 전세 {totals['jeonse']} · 월세 {totals['wolse']} · 공고 {len(notices)}"
           f" · 공매 {len(auctions)}"
