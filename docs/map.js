@@ -125,10 +125,10 @@
   const MAX_PINS = 500;
   function groups(DATA) {
     const kinds = state.kind ? [state.kind] : ["sale", "jeonse", "wolse"];
-    const showOdd = window.HA_SHOW_ODD ? window.HA_SHOW_ODD() : false;
+    const hideOdd = window.HA_HIDE_ODD ? window.HA_HIDE_ODD() : false;
     const items = kinds.flatMap(k => DATA[k] || [])
       .filter(r => !state.htype || r.htype === state.htype)
-      .filter(r => showOdd ? r.odd : !r.odd);
+      .filter(r => !hideOdd || !r.odd);
     const by = {};
     items.forEach(r => { const a = addrOf(r) + "|" + r.name; (by[a] = by[a] || { items: [] }).items.push(r); });
     Object.values(by).forEach(g => g.items.sort((a, b) => b.date.localeCompare(a.date)));
@@ -172,7 +172,7 @@
       <div class="filters">
         <select id="m-kind"><option value="sale">매매</option><option value="jeonse">전세</option><option value="wolse">월세</option><option value="">전체</option></select>
         <select id="m-type"><option value="">전체 유형</option>${types.map(t => `<option>${esc(t)}</option>`).join("")}</select>
-        <label class="toggle"><input type="checkbox" id="m-odd"> ⚠️ 이상 거래만 보기</label>
+        <label class="toggle"><input type="checkbox" id="m-odd"> ⚠️ 이상 거래 빼고 보기</label>
       </div>
       <p class="summary" id="map-status">지도 불러오는 중…</p>
       <div id="hmap"></div>
@@ -204,7 +204,7 @@
     const mOdd = document.getElementById("m-odd"), fOdd = document.getElementById("f-odd");
     if (fOdd) mOdd.checked = fOdd.checked;
     mOdd.onchange = () => {
-      if (fOdd) { fOdd.checked = mOdd.checked; try { localStorage.setItem("ha-odd", mOdd.checked ? "1" : "0"); } catch (e) {} }
+      if (fOdd) { fOdd.checked = mOdd.checked; try { localStorage.setItem("ha-odd-hide", mOdd.checked ? "1" : "0"); } catch (e) {} }
       onChange();
     };
     plot(DATA);

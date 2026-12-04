@@ -695,7 +695,7 @@ def build_message(new: dict[str, list], secrets: dict, cfg: dict, status: dict, 
         if not any_new:
             lines.append("오늘은 조건에 맞는 새 항목이 없어요.")
         if new.get("odd"):
-            lines += ["", f"<i>직거래·시세 대비 지나치게 싼 거래 {len(new['odd'])}건은 알림에서 뺐어요 (웹사이트에서 '이상 거래만 보기'로 확인)</i>"]
+            lines += ["", f"<i>직거래·시세 대비 지나치게 싼 거래 {len(new['odd'])}건은 알림에서 뺐어요 (웹사이트에 ⚠️ 표시로 나와요)</i>"]
         if new.get("elsewhere"):
             lines += ["", f"<i>관심 지역 밖 서울 신규 거래 {new['elsewhere']}건은 웹사이트에서 지역을 골라 보세요</i>"]
     errs = [f"{k}: {v.get('error_count', 1)}건 오류" for k, v in status.items() if not v.get("ok")]

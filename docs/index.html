@@ -193,7 +193,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted)}
       <option value="ppy">평당가 낮은순</option>
     </select>
     <label class="toggle"><input type="checkbox" id="f-new"> 새 항목만</label>
-    <label class="toggle" id="f-odd-wrap"><input type="checkbox" id="f-odd"> ⚠️ 이상 거래만 보기</label>
+    <label class="toggle" id="f-odd-wrap"><input type="checkbox" id="f-odd"> ⚠️ 이상 거래 빼고 보기</label>
     <label class="toggle" id="f-all-wrap" hidden><input type="checkbox" id="f-all"> 발표·결과 공고도 보기</label>
   </div>
   <p class="summary" id="summary"></p>
@@ -309,9 +309,10 @@ const ODD_HELP = {
   "토지임대부": "땅은 빼고 건물만 분양한 주택이라 매우 저렴해요",
   "시세 대비 낮음": "같은 지역·유형 평당가보다 크게 낮아요 — 신고 오류, 특수 관계, 하자 가능성",
 };
-const showOdd = () => $("f-odd").checked;
-try { $("f-odd").checked = localStorage.getItem("ha-odd") === "1"; } catch(e){}
-window.HA_SHOW_ODD = () => showOdd();
+// 켜면 직거래·토지임대부·시세보다 지나치게 싼 거래를 목록·지도에서 빼요 (끄면 ⚠️ 표시와 함께 전부 보여줌)
+const hideOdd = () => $("f-odd").checked;
+try { $("f-odd").checked = localStorage.getItem("ha-odd-hide") === "1"; } catch(e){}
+window.HA_HIDE_ODD = () => hideOdd();
 function oddNote(r){
   if (!r.flags || !r.flags.length) return "";
   const pct = r.ratio ? ` (시세 대비 ${Math.round(r.ratio * 100)}%)` : "";
@@ -339,7 +340,7 @@ function renderTabs(){
       const nn = pool.filter(isNew).length;
       return `<button class="tab" role="tab" aria-selected="${t.key === tab}" data-k="${t.key}">${t.label}<span class="n">${cnt}</span>${nn ? `<span class="nn">+${nn}</span>` : ""}</button>`;
     }
-    const items = (DATA[t.key] || []).filter(x => t.key !== "notices" ? (showOdd() ? x.odd : !x.odd) : (x.wanted && x.source !== "청년안심주택"));
+    const items = (DATA[t.key] || []).filter(x => t.key !== "notices" ? (!hideOdd() || !x.odd) : (x.wanted && x.source !== "청년안심주택"));
     const nn = items.filter(isNew).length;
     return `<button class="tab" role="tab" aria-selected="${t.key === tab}" data-k="${t.key}">${t.label}<span class="n">${items.length}</span>${nn ? `<span class="nn">+${nn}</span>` : ""}</button>`;
   }).join("");
@@ -403,8 +404,8 @@ function render(){
   if (typ && !isN) items = items.filter(x => x.htype === typ);
   if ($("f-new").checked) items = items.filter(isNew);
   if (isN && !$("f-all").checked) items = items.filter(x => x.wanted);
-  const hiddenOdd = isN || showOdd() ? 0 : items.filter(x => x.odd).length;
-  if (!isN) items = items.filter(x => showOdd() ? x.odd : !x.odd);
+  const oddCnt = isN ? 0 : items.filter(x => x.odd).length;
+  if (!isN && hideOdd()) items = items.filter(x => !x.odd);
   if (!isN){
     const s = $("f-sort").value;
     const cmp = {
@@ -419,10 +420,9 @@ function render(){
   if (!isN && items.length){
     const ps = items.filter(x => !x.odd).map(priceOf).sort((a,b) => a-b);
     const med = ps[Math.floor(ps.length/2)];
-    const label = tab === "wolse" || !ps.length || showOdd() ? "" : ` · 중간값 ${money(med)}`;
-    $("summary").textContent = showOdd()
-      ? `⚠️ 이상 거래 ${items.length}건 — 직거래·토지임대부·시세보다 지나치게 싼 거래라 시세 판단에서 빼둔 것들이에요`
-      : `${items.length}건${label}${hiddenOdd ? ` · 이상 거래 ${hiddenOdd}건은 '이상 거래만 보기'에서` : ""}`;
+    const label = tab === "wolse" || !ps.length ? "" : ` · 중간값 ${money(med)}`;
+    const oddTxt = !oddCnt ? "" : hideOdd() ? ` · 이상 거래 ${oddCnt}건 뺌` : ` · ⚠️ 이상 거래 ${oddCnt}건 포함 (중간값 계산에선 제외)`;
+    $("summary").textContent = `${items.length}건${label}${oddTxt}`;
   } else {
     $("summary").textContent = items.length ? `${items.length}건` : "";
   }
@@ -432,7 +432,7 @@ function render(){
   $("list").innerHTML = items.length
     ? page.map(isN ? noticeCard : dealCard).join("") +
       (items.length > shown ? `<button type="button" class="more" id="more">더 보기 (${shown} / ${items.length}건)</button>` : "")
-    : `<div class="empty">${showOdd() ? "이 조건에는 이상 거래가 없어요." : "조건에 맞는 항목이 없어요."}</div>`;
+    : `<div class="empty">조건에 맞는 항목이 없어요.</div>`;
   const more = $("more");
   if (more) more.onclick = () => { shown += PAGE; render(); };
 }
@@ -528,7 +528,7 @@ if ("serviceWorker" in navigator) {
 
 ["f-region","f-type","f-sort","f-new","f-all"].forEach(id => $(id).addEventListener("change", () => { shown = PAGE; render(); }));
 $("f-odd").addEventListener("change", () => {
-  try { localStorage.setItem("ha-odd", showOdd() ? "1" : "0"); } catch(e){}
+  try { localStorage.setItem("ha-odd-hide", hideOdd() ? "1" : "0"); } catch(e){}
   shown = PAGE; renderTabs(); render();
 });
 
