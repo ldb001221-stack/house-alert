@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04 17:05",
- "today": "2026-12-04",
+ "updated": "2026-12-05 08:34",
+ "today": "2026-12-05",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -9,6 +9,20 @@
    "당산 (영등포구)"
   ],
   "seoul_all": true,
+  "price_alert": {
+   "sale_min": 30000,
+   "sale_max": 50000,
+   "jeonse_max": 20000,
+   "wolse_max_deposit": 5000,
+   "wolse_max_rent": 70
+  },
+  "price_range": {
+   "sale_min": 20000,
+   "sale_max": 80000,
+   "jeonse_max": 30000,
+   "wolse_max_deposit": 10000,
+   "wolse_max_rent": 120
+  },
   "house_types": [
    "아파트",
    "오피스텔",
@@ -49,201 +63,201 @@
   {
    "code": "11680",
    "gu": "강남구",
-   "sale": 50,
-   "jeonse": 34,
-   "wolse": 48,
+   "sale": 133,
+   "jeonse": 122,
+   "wolse": 303,
    "new": 0
   },
   {
    "code": "11740",
    "gu": "강동구",
-   "sale": 104,
-   "jeonse": 46,
-   "wolse": 154,
+   "sale": 222,
+   "jeonse": 223,
+   "wolse": 394,
    "new": 0
   },
   {
    "code": "11305",
    "gu": "강북구",
-   "sale": 79,
-   "jeonse": 89,
-   "wolse": 73,
+   "sale": 200,
+   "jeonse": 148,
+   "wolse": 151,
    "new": 0
   },
   {
    "code": "11500",
    "gu": "강서구",
-   "sale": 114,
-   "jeonse": 183,
-   "wolse": 285,
+   "sale": 385,
+   "jeonse": 493,
+   "wolse": 862,
    "new": 0
   },
   {
    "code": "11620",
    "gu": "관악구",
-   "sale": 140,
-   "jeonse": 50,
-   "wolse": 107,
-   "new": 1
+   "sale": 322,
+   "jeonse": 104,
+   "wolse": 258,
+   "new": 0
   },
   {
    "code": "11215",
    "gu": "광진구",
-   "sale": 44,
-   "jeonse": 31,
-   "wolse": 42,
+   "sale": 99,
+   "jeonse": 195,
+   "wolse": 147,
    "new": 0
   },
   {
    "code": "11530",
    "gu": "구로구",
-   "sale": 88,
-   "jeonse": 116,
-   "wolse": 195,
+   "sale": 325,
+   "jeonse": 223,
+   "wolse": 546,
    "new": 0
   },
   {
    "code": "11545",
    "gu": "금천구",
-   "sale": 81,
-   "jeonse": 85,
-   "wolse": 75,
+   "sale": 202,
+   "jeonse": 226,
+   "wolse": 221,
    "new": 0
   },
   {
    "code": "11350",
    "gu": "노원구",
-   "sale": 139,
-   "jeonse": 191,
-   "wolse": 172,
+   "sale": 577,
+   "jeonse": 549,
+   "wolse": 560,
    "new": 0
   },
   {
    "code": "11320",
    "gu": "도봉구",
-   "sale": 204,
-   "jeonse": 125,
-   "wolse": 123,
+   "sale": 412,
+   "jeonse": 231,
+   "wolse": 344,
    "new": 0
   },
   {
    "code": "11230",
    "gu": "동대문구",
-   "sale": 73,
-   "jeonse": 33,
-   "wolse": 101,
+   "sale": 159,
+   "jeonse": 150,
+   "wolse": 220,
    "new": 0
   },
   {
    "code": "11590",
    "gu": "동작구",
-   "sale": 56,
-   "jeonse": 37,
-   "wolse": 32,
-   "new": 0
+   "sale": 125,
+   "jeonse": 146,
+   "wolse": 108,
+   "new": 1
   },
   {
    "code": "11440",
    "gu": "마포구",
-   "sale": 57,
-   "jeonse": 54,
-   "wolse": 72,
+   "sale": 124,
+   "jeonse": 223,
+   "wolse": 311,
    "new": 0
   },
   {
    "code": "11410",
    "gu": "서대문구",
-   "sale": 45,
-   "jeonse": 56,
-   "wolse": 61,
+   "sale": 128,
+   "jeonse": 122,
+   "wolse": 170,
    "new": 0
   },
   {
    "code": "11650",
    "gu": "서초구",
-   "sale": 37,
-   "jeonse": 12,
-   "wolse": 35,
+   "sale": 106,
+   "jeonse": 132,
+   "wolse": 201,
    "new": 0
   },
   {
    "code": "11200",
    "gu": "성동구",
-   "sale": 15,
-   "jeonse": 30,
-   "wolse": 19,
+   "sale": 70,
+   "jeonse": 77,
+   "wolse": 88,
    "new": 0
   },
   {
    "code": "11290",
    "gu": "성북구",
-   "sale": 55,
-   "jeonse": 77,
-   "wolse": 53,
+   "sale": 147,
+   "jeonse": 151,
+   "wolse": 123,
    "new": 0
   },
   {
    "code": "11710",
    "gu": "송파구",
-   "sale": 134,
-   "jeonse": 116,
-   "wolse": 175,
+   "sale": 278,
+   "jeonse": 416,
+   "wolse": 684,
    "new": 0
   },
   {
    "code": "11470",
    "gu": "양천구",
-   "sale": 80,
-   "jeonse": 153,
-   "wolse": 126,
+   "sale": 228,
+   "jeonse": 343,
+   "wolse": 327,
    "new": 0
   },
   {
    "code": "11560",
    "gu": "영등포구",
-   "sale": 89,
-   "jeonse": 43,
-   "wolse": 76,
-   "new": 0
+   "sale": 224,
+   "jeonse": 226,
+   "wolse": 317,
+   "new": 1
   },
   {
    "code": "11170",
    "gu": "용산구",
-   "sale": 14,
-   "jeonse": 32,
-   "wolse": 33,
+   "sale": 42,
+   "jeonse": 199,
+   "wolse": 123,
    "new": 0
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 170,
-   "jeonse": 149,
-   "wolse": 128,
+   "sale": 358,
+   "jeonse": 343,
+   "wolse": 346,
    "new": 0
   },
   {
    "code": "11110",
    "gu": "종로구",
-   "sale": 25,
-   "jeonse": 18,
-   "wolse": 32,
+   "sale": 46,
+   "jeonse": 50,
+   "wolse": 95,
    "new": 0
   },
   {
    "code": "11140",
    "gu": "중구",
-   "sale": 22,
-   "jeonse": 16,
-   "wolse": 13,
+   "sale": 41,
+   "jeonse": 71,
+   "wolse": 51,
    "new": 0
   },
   {
    "code": "11260",
    "gu": "중랑구",
-   "sale": 135,
-   "jeonse": 64,
-   "wolse": 127,
+   "sale": 348,
+   "jeonse": 197,
+   "wolse": 329,
    "new": 0
   }
  ],
@@ -327,21 +341,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "id": "LH|2015122300021163",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "category": "매입임대",
-   "status": "공고중",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
    "id": "LH|2015122300021157",
    "source": "LH",
    "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
@@ -368,6 +367,21 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "program": "",
    "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021163",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "category": "매입임대",
+   "status": "공고중",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
    "wanted": true,
    "first_seen": "2026-12-04"
   },
@@ -866,7 +880,7 @@
    "source": "LH",
    "title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
    "category": "영구임대",
-   "status": "공고중",
+   "status": "접수마감",
    "date": "2026-11-19",
    "deadline": "2026-12-04",
    "region": "서울특별시",
