@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 08:34",
+ "updated": "2026-12-05 15:56",
  "today": "2026-12-05",
  "criteria": {
   "regions": [
@@ -341,6 +341,21 @@
    "first_seen": "2026-12-04"
   },
   {
+   "id": "LH|2015122300021163",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "category": "매입임대",
+   "status": "공고중",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
    "id": "LH|2015122300021157",
    "source": "LH",
    "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
@@ -367,21 +382,6 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "program": "",
    "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021163",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "category": "매입임대",
-   "status": "공고중",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
    "wanted": true,
    "first_seen": "2026-12-04"
   },
