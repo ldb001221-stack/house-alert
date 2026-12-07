@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06 15:47",
- "today": "2026-12-06",
+ "updated": "2026-12-07 16:18",
+ "today": "2026-12-07",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -44,7 +44,7 @@
   },
   "LH": {
    "ok": true,
-   "count": 8
+   "count": 9
   },
   "SH": {
    "ok": true,
@@ -88,7 +88,7 @@
    "code": "11500",
    "gu": "강서구",
    "sale": 384,
-   "jeonse": 494,
+   "jeonse": 495,
    "wolse": 862,
    "new": 1
   },
@@ -122,7 +122,7 @@
    "sale": 202,
    "jeonse": 227,
    "wolse": 221,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11350",
@@ -130,15 +130,15 @@
    "sale": 577,
    "jeonse": 550,
    "wolse": 561,
-   "new": 2
+   "new": 0
   },
   {
    "code": "11320",
    "gu": "도봉구",
    "sale": 412,
-   "jeonse": 231,
+   "jeonse": 232,
    "wolse": 344,
-   "new": 0
+   "new": 1
   },
   {
    "code": "11230",
@@ -170,7 +170,7 @@
    "sale": 128,
    "jeonse": 122,
    "wolse": 171,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11650",
@@ -209,8 +209,8 @@
    "gu": "양천구",
    "sale": 228,
    "jeonse": 343,
-   "wolse": 327,
-   "new": 0
+   "wolse": 328,
+   "new": 1
   },
   {
    "code": "11560",
@@ -218,7 +218,7 @@
    "sale": 225,
    "jeonse": 226,
    "wolse": 317,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11170",
@@ -233,8 +233,8 @@
    "gu": "은평구",
    "sale": 359,
    "jeonse": 343,
-   "wolse": 346,
-   "new": 2
+   "wolse": 347,
+   "new": 1
   },
   {
    "code": "11110",
@@ -280,6 +280,126 @@
   }
  ],
  "notices": [
+  {
+   "id": "LH|2015122300020605",
+   "source": "LH",
+   "title": "[정정공고]서울번동3 행복주택 예비입주자 모집",
+   "category": "행복주택",
+   "status": "접수마감",
+   "date": "2026-12-07",
+   "deadline": "2026-09-02",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020605&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "program": "행복주택",
+   "youth": true,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314549",
+   "source": "SH",
+   "title": "홈페이지 일부 서비스 지연 및 중단 가능 안내",
+   "category": "시스템운영부",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314549",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314511",
+   "source": "SH",
+   "title": "2026년 일반주택형 미리내집(공공한옥) 잔여세대 입주자 모집공고(2026. 8. 24.) 예비 1차 당첨자 발표",
+   "category": "맞춤주택공급부",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314511",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314519",
+   "source": "SH",
+   "title": "2026년 1차 청년 매입임대주택 전자계약 기간 연장 안내",
+   "category": "매입주택공급부",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314519",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314443",
+   "source": "SH",
+   "title": "정기안전점검 수행기관 지정 공고 [하계5단지 건축물 철거공사(지하)]",
+   "category": "환경사업부",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314443",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314237",
+   "source": "SH",
+   "title": "마곡 이음스테이(도전숙) 입주자 모집 공고",
+   "category": "공공주택공급부",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314237",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314553",
+   "source": "SH",
+   "title": "(도심 공공주택 복합사업) 현물보상 지위승계 특약 확인 안내",
+   "category": "도심공공복합사업부(TF)",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314553",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "SH|314514",
+   "source": "SH",
+   "title": "모아타운 및 모아주택 사업지 조합 설립 동의 처리기준 안내",
+   "category": "모아주택사업부",
+   "status": "",
+   "date": "2026-12-07",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314514",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-07"
+  },
   {
    "id": "SH|314420",
    "source": "SH",
@@ -383,111 +503,6 @@
    "program": "",
    "youth": false,
    "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314317",
-   "source": "SH",
-   "title": "제5차 장기전세주택2(2025.07.28.공고) 예비 5차 입주대상자 발표",
-   "category": "미리내집공급부",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314317",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314281",
-   "source": "SH",
-   "title": "2026년 1차 장기미임대 매입임대주택(2026.02.27.) 예비5차 당첨자 발표 및 계약안내",
-   "category": "매입주택공급부",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314281",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314367",
-   "source": "SH",
-   "title": "[보여줘! 홈즈] 매입임대 온라인 주택공개(망원동 526 26.60㎡)",
-   "category": "마포주거안심종합센터",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314367",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314344",
-   "source": "SH",
-   "title": "마곡엠밸리 17단지 내 상가(2차수) 분양 개찰결과 및 계약체결 안내",
-   "category": "복합시설운영관리부",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314344",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314322",
-   "source": "SH",
-   "title": "서울주택도시개발공사 전문직(경영전문가) 채용공고",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314322",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314206",
-   "source": "SH",
-   "title": "장기안심주택 2027년 5월 재계약 대상자 입주자격 심사서류 제출 안내",
-   "category": "맞춤주택공급부",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314206",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314319",
-   "source": "SH",
-   "title": "이문3공공복합청사 임시사용승인서 게시",
-   "category": "동대문주거안심종합센터",
-   "status": "",
-   "date": "2026-12-03",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314319",
-   "program": "",
-   "youth": false,
-   "wanted": false,
    "first_seen": "2026-12-04"
   },
   {
@@ -2724,7 +2739,7 @@
    "dong": "상도동",
    "use": "다세대주택",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 27060,
    "low_text": "270600000",
    "appraisal": 45100,
@@ -2749,7 +2764,7 @@
    "dong": "상도동",
    "use": "기타주거용건물",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 16080,
    "low_text": "160800000",
    "appraisal": 40200,
@@ -2774,7 +2789,7 @@
    "dong": "대방동",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 27920,
    "low_text": "279200000",
    "appraisal": 34900,
@@ -2799,7 +2814,7 @@
    "dong": "당산동1가",
    "use": "기타주거용건물",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 31190,
    "low_text": "311900000",
    "appraisal": 31190,
@@ -2824,7 +2839,7 @@
    "dong": "당산동1가",
    "use": "기타주거용건물",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 28500,
    "low_text": "285000000",
    "appraisal": 28500,
@@ -2849,7 +2864,7 @@
    "dong": "영등포동7가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 5220,
    "low_text": "52200000",
    "appraisal": 26100,
@@ -2874,7 +2889,7 @@
    "dong": "대림동",
    "use": "기타주거용건물",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 6020,
    "low_text": "60200000",
    "appraisal": 30100,
@@ -2899,7 +2914,7 @@
    "dong": "영등포동1가",
    "use": "아파트",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 2880,
    "low_text": "28800000",
    "appraisal": 14400,
@@ -2924,7 +2939,7 @@
    "dong": "신길동",
    "use": "도시형생활주택",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 40542,
    "low_text": "405420000",
    "appraisal": 49500,
@@ -2949,7 +2964,7 @@
    "dong": "신길동",
    "use": "도시형생활주택",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 38904,
    "low_text": "389040000",
    "appraisal": 47500,
@@ -2974,7 +2989,7 @@
    "dong": "영등포동2가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 15720,
    "low_text": "157200000",
    "appraisal": 26200,
