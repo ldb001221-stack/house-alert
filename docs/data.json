@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07 16:18",
- "today": "2026-12-07",
+ "updated": "2026-12-08 19:29",
+ "today": "2026-12-08",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -63,202 +63,202 @@
   {
    "code": "11680",
    "gu": "강남구",
-   "sale": 133,
-   "jeonse": 122,
-   "wolse": 303,
-   "new": 0
+   "sale": 134,
+   "jeonse": 127,
+   "wolse": 312,
+   "new": 15
   },
   {
    "code": "11740",
    "gu": "강동구",
-   "sale": 222,
-   "jeonse": 223,
-   "wolse": 394,
-   "new": 0
+   "sale": 223,
+   "jeonse": 232,
+   "wolse": 401,
+   "new": 16
   },
   {
    "code": "11305",
    "gu": "강북구",
-   "sale": 200,
-   "jeonse": 148,
-   "wolse": 151,
-   "new": 0
+   "sale": 202,
+   "jeonse": 149,
+   "wolse": 170,
+   "new": 21
   },
   {
    "code": "11500",
    "gu": "강서구",
-   "sale": 384,
-   "jeonse": 495,
-   "wolse": 862,
-   "new": 1
+   "sale": 401,
+   "jeonse": 509,
+   "wolse": 890,
+   "new": 55
   },
   {
    "code": "11620",
    "gu": "관악구",
-   "sale": 322,
-   "jeonse": 104,
-   "wolse": 258,
-   "new": 0
+   "sale": 327,
+   "jeonse": 108,
+   "wolse": 263,
+   "new": 16
   },
   {
    "code": "11215",
    "gu": "광진구",
-   "sale": 99,
-   "jeonse": 195,
-   "wolse": 147,
-   "new": 0
+   "sale": 101,
+   "jeonse": 199,
+   "wolse": 150,
+   "new": 10
   },
   {
    "code": "11530",
    "gu": "구로구",
-   "sale": 325,
-   "jeonse": 223,
-   "wolse": 546,
-   "new": 0
+   "sale": 337,
+   "jeonse": 229,
+   "wolse": 560,
+   "new": 32
   },
   {
    "code": "11545",
    "gu": "금천구",
-   "sale": 202,
-   "jeonse": 227,
-   "wolse": 221,
-   "new": 0
+   "sale": 203,
+   "jeonse": 233,
+   "wolse": 232,
+   "new": 18
   },
   {
    "code": "11350",
    "gu": "노원구",
-   "sale": 577,
-   "jeonse": 550,
-   "wolse": 561,
-   "new": 0
+   "sale": 598,
+   "jeonse": 566,
+   "wolse": 575,
+   "new": 51
   },
   {
    "code": "11320",
    "gu": "도봉구",
-   "sale": 412,
-   "jeonse": 232,
-   "wolse": 344,
-   "new": 1
+   "sale": 416,
+   "jeonse": 237,
+   "wolse": 356,
+   "new": 21
   },
   {
    "code": "11230",
    "gu": "동대문구",
-   "sale": 159,
-   "jeonse": 150,
-   "wolse": 220,
-   "new": 0
+   "sale": 160,
+   "jeonse": 154,
+   "wolse": 230,
+   "new": 17
   },
   {
    "code": "11590",
    "gu": "동작구",
-   "sale": 125,
-   "jeonse": 146,
-   "wolse": 108,
-   "new": 0
+   "sale": 131,
+   "jeonse": 153,
+   "wolse": 113,
+   "new": 18
   },
   {
    "code": "11440",
    "gu": "마포구",
-   "sale": 124,
-   "jeonse": 223,
-   "wolse": 311,
-   "new": 0
+   "sale": 126,
+   "jeonse": 231,
+   "wolse": 322,
+   "new": 22
   },
   {
    "code": "11410",
    "gu": "서대문구",
-   "sale": 128,
-   "jeonse": 122,
-   "wolse": 171,
-   "new": 0
+   "sale": 135,
+   "jeonse": 126,
+   "wolse": 175,
+   "new": 16
   },
   {
    "code": "11650",
    "gu": "서초구",
-   "sale": 106,
-   "jeonse": 132,
-   "wolse": 201,
-   "new": 0
+   "sale": 108,
+   "jeonse": 133,
+   "wolse": 206,
+   "new": 7
   },
   {
    "code": "11200",
    "gu": "성동구",
-   "sale": 70,
-   "jeonse": 77,
-   "wolse": 88,
-   "new": 0
+   "sale": 71,
+   "jeonse": 80,
+   "wolse": 94,
+   "new": 10
   },
   {
    "code": "11290",
    "gu": "성북구",
-   "sale": 147,
-   "jeonse": 151,
-   "wolse": 123,
-   "new": 0
+   "sale": 149,
+   "jeonse": 154,
+   "wolse": 131,
+   "new": 15
   },
   {
    "code": "11710",
    "gu": "송파구",
-   "sale": 278,
-   "jeonse": 416,
-   "wolse": 684,
-   "new": 0
+   "sale": 281,
+   "jeonse": 423,
+   "wolse": 707,
+   "new": 33
   },
   {
    "code": "11470",
    "gu": "양천구",
-   "sale": 228,
-   "jeonse": 343,
-   "wolse": 328,
-   "new": 1
+   "sale": 231,
+   "jeonse": 348,
+   "wolse": 342,
+   "new": 22
   },
   {
    "code": "11560",
    "gu": "영등포구",
-   "sale": 225,
-   "jeonse": 226,
-   "wolse": 317,
-   "new": 0
+   "sale": 230,
+   "jeonse": 233,
+   "wolse": 329,
+   "new": 24
   },
   {
    "code": "11170",
    "gu": "용산구",
-   "sale": 42,
-   "jeonse": 199,
-   "wolse": 123,
-   "new": 0
+   "sale": 43,
+   "jeonse": 206,
+   "wolse": 126,
+   "new": 11
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 359,
-   "jeonse": 343,
-   "wolse": 347,
-   "new": 1
+   "sale": 373,
+   "jeonse": 350,
+   "wolse": 367,
+   "new": 40
   },
   {
    "code": "11110",
    "gu": "종로구",
-   "sale": 46,
-   "jeonse": 50,
-   "wolse": 95,
-   "new": 0
+   "sale": 48,
+   "jeonse": 52,
+   "wolse": 100,
+   "new": 9
   },
   {
    "code": "11140",
    "gu": "중구",
    "sale": 41,
-   "jeonse": 71,
-   "wolse": 51,
-   "new": 0
+   "jeonse": 72,
+   "wolse": 55,
+   "new": 5
   },
   {
    "code": "11260",
    "gu": "중랑구",
-   "sale": 348,
-   "jeonse": 197,
-   "wolse": 329,
-   "new": 0
+   "sale": 350,
+   "jeonse": 201,
+   "wolse": 340,
+   "new": 18
   }
  ],
  "favs": [
@@ -280,6 +280,83 @@
   }
  ],
  "notices": [
+  {
+   "id": "SH|314431",
+   "source": "SH",
+   "title": "2026년 가양동 육아 협동조합주택(이음채) 잔여세대 입주자 모집공고(2026. 6. 23.) 예비 3차 당첨자 발표",
+   "category": "맞춤주택공급부",
+   "status": "",
+   "date": "2026-12-08",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314431",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "SH|314596",
+   "source": "SH",
+   "title": "[SH사당 한누리채] 입주안내문 게시",
+   "category": "관악주거안심종합센터",
+   "status": "",
+   "date": "2026-12-08",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314596",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "SH|314591",
+   "source": "SH",
+   "title": "서울주택도시개발공사 공무직(미화원) 최종합격자 발표 및 임용등록 안내 공고",
+   "category": "인사부",
+   "status": "",
+   "date": "2026-12-08",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314591",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "SH|314590",
+   "source": "SH",
+   "title": "서울주택도시개발공사 임대공급관리원 대체인력 채용 최종합격자 발표 및 임용등록 안내",
+   "category": "인사부",
+   "status": "",
+   "date": "2026-12-08",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314590",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "SOCO|6930",
+   "source": "청년안심주택",
+   "title": "[민간임대] 교대역 도무스서초 최초모집공고",
+   "category": "민간임대 · 최초모집",
+   "status": "",
+   "date": "2026-12-08",
+   "deadline": "2026-12-16",
+   "org": "세움그룹 주식회사",
+   "region": "관심 구",
+   "fav": true,
+   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6930&menuNo=400008",
+   "program": "청년안심주택",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-08"
+  },
   {
    "id": "LH|2015122300020605",
    "source": "LH",
@@ -384,66 +461,6 @@
    "youth": false,
    "wanted": false,
    "first_seen": "2026-12-07"
-  },
-  {
-   "id": "SH|314514",
-   "source": "SH",
-   "title": "모아타운 및 모아주택 사업지 조합 설립 동의 처리기준 안내",
-   "category": "모아주택사업부",
-   "status": "",
-   "date": "2026-12-07",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314514",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "id": "SH|314420",
-   "source": "SH",
-   "title": "행복주택 계약결과 알림",
-   "category": "공공주택공급부",
-   "status": "",
-   "date": "2026-12-04",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314420",
-   "program": "행복주택",
-   "youth": true,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314406",
-   "source": "SH",
-   "title": "[입주안내문] 힐스테이트 동작시그니처(수정 게시)",
-   "category": "관악주거안심종합센터",
-   "status": "",
-   "date": "2026-12-04",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314406",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "SH|314336",
-   "source": "SH",
-   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
-   "category": "매입주택공급부",
-   "status": "",
-   "date": "2026-12-04",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314336",
-   "program": "",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
   },
   {
    "id": "LH|2015122300021160",
@@ -838,23 +855,6 @@
    "region": "관심 구",
    "fav": true,
    "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6881&menuNo=400008",
-   "program": "청년안심주택",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-11-25"
-  },
-  {
-   "id": "SOCO|6833",
-   "source": "청년안심주택",
-   "title": "[민간임대] 돌곶이역 화랑어반트리움 최초모집공고",
-   "category": "민간임대 · 최초모집",
-   "status": "",
-   "date": "2026-11-24",
-   "deadline": "2026-12-05",
-   "org": "에이치엔에이치컴퍼니",
-   "region": "서울",
-   "fav": false,
-   "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6833&menuNo=400008",
    "program": "청년안심주택",
    "youth": true,
    "wanted": true,
