@@ -164,6 +164,12 @@ select,.toggle{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var
 .price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .price-grid fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
 .price-grid legend{font-weight:700;font-size:13px;padding:0 4px}
+.save-btn{background:none;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1;padding:4px 7px;cursor:pointer;color:var(--muted);margin-left:4px}
+.save-btn.on{color:#d97706;border-color:#d97706;background:var(--new-soft)}
+.memo{width:100%;margin-top:8px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);resize:vertical;min-height:38px}
+.saved-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saved-tools button,.saved-tools label{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.saved-h{grid-column:1/-1;font-weight:700;margin-top:6px}
 .more{grid-column:1/-1;justify-self:center;font:inherit;font-size:14px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .status{margin-top:36px;font-size:12px;color:var(--muted)}
 .status .bad{color:var(--warn)}
@@ -217,6 +223,7 @@ const TABS = [
   {key:"sale", label:"매매"},
   {key:"jeonse", label:"전세"},
   {key:"wolse", label:"월세"},
+  {key:"saved", label:"⭐ 저장"},
   {key:"map", label:"🗺️ 지도·출근"},
   {key:"youth", label:"🧑 청년임대"},
   {key:"auction", label:"🔨 경매·공매"},
@@ -325,7 +332,7 @@ function dealCard(r){
     `<a target="_blank" rel="noopener" href="https://map.kakao.com/?sName=${from}&eName=${encodeURIComponent(dest)}">→${label} 경로</a>`).join("");
   return `<article class="card ${isNew(r) ? "is-new" : ""} ${r.odd ? "is-odd" : ""}">
     <div class="row1"><span class="price">${esc(priceText(r))}</span>
-      <span>${isNew(r) ? '<span class="badge new">NEW</span> ' : ""}<span class="badge type">${esc(r.htype)}</span></span></div>
+      <span>${isNew(r) ? '<span class="badge new">NEW</span> ' : ""}<span class="badge type">${esc(r.htype)}</span><button type="button" class="save-btn ${SAVED[r.id] ? "on" : ""}" data-save="${esc(r.id)}" aria-pressed="${!!SAVED[r.id]}" title="${SAVED[r.id] ? "저장 취소" : "저장"}">${SAVED[r.id] ? "★" : "☆"}</button></span></div>
     ${oddNote(r)}
     <div class="name">${esc(r.name)}</div>
     <div class="meta">${r.fav && AREA.mode !== "fav" ? "⭐ " : ""}${esc(r.fav && AREA.mode === "fav" ? r.fav : r.region)} · ${esc(r.dong)} ${esc(r.jibun || "")}</div>
@@ -338,7 +345,57 @@ function dealCard(r){
       <a target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버지도</a>
       ${routes}
     </div>
+    ${tab === "saved" && SAVED[r.id] ? `<div class="meta">저장 ${esc(SAVED[r.id].at)}</div><textarea class="memo" data-memo="${esc(r.id)}" placeholder="메모 (예: 남향, 역 7분, 주말에 임장)">${esc(SAVED[r.id].memo || "")}</textarea>` : ""}
   </article>`;
+}
+
+// ⭐ 저장한 거래: 이 기기 브라우저에 거래 정보째로 저장 (지역·가격을 바꾸거나 수집 기간이 지나도 남아요)
+let SAVED = {};
+try { SAVED = JSON.parse(localStorage.getItem("ha-saved") || "{}") || {}; } catch(e){ SAVED = {}; }
+function storeSaved(){ try { localStorage.setItem("ha-saved", JSON.stringify(SAVED)); } catch(e){} }
+function findDeal(id){
+  return ["sale","jeonse","wolse"].flatMap(k => [...(RAW[k] || []), ...(DATA[k] || [])]).find(x => x.id === id) || (SAVED[id] && SAVED[id].r);
+}
+function toggleSave(id){
+  if (SAVED[id]) delete SAVED[id];
+  else { const r = findDeal(id); if (!r) return; SAVED[id] = { r: { ...r }, at: new Date().toLocaleDateString("ko-KR"), memo: "" }; }
+  storeSaved(); renderTabs();
+  if (tab === "saved") render();
+  else document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
+    const on = !!SAVED[id]; b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.title = on ? "저장 취소" : "저장";
+  });
+}
+function renderSaved(){
+  const list = Object.values(SAVED).reverse();
+  const by = k => list.filter(x => x.r.kind === k);
+  $("summary").textContent = list.length
+    ? `저장한 거래 ${list.length}건 (매매 ${by("sale").length} · 전세 ${by("jeonse").length} · 월세 ${by("wolse").length}) — 이 기기 브라우저에 저장돼요`
+    : "";
+  const tools = `<div class="saved-tools">
+    <button type="button" id="saved-export">📤 내보내기 (다른 기기로 옮길 때)</button>
+    <label>📥 가져오기<input type="file" id="saved-import" accept="application/json,.json" hidden></label>
+    <span class="meta" id="saved-msg"></span></div>`;
+  if (!list.length){
+    $("list").innerHTML = tools + `<div class="empty" style="grid-column:1/-1">아직 저장한 거래가 없어요.<br>매매·전세·월세 카드 오른쪽 위 ☆를 누르면 여기에 모여요.</div>`;
+  } else {
+    const names = {sale:"매매", jeonse:"전세", wolse:"월세"};
+    $("list").innerHTML = tools + ["sale","jeonse","wolse"].filter(k => by(k).length).map(k =>
+      `<div class="saved-h">${names[k]} ${by(k).length}</div>` + by(k).map(x => dealCard(x.r)).join("")).join("");
+  }
+  $("saved-export").onclick = () => {
+    const blob = new Blob([JSON.stringify(SAVED, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = `house-alert-saved-${DATA.today}.json`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("saved-import").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const obj = JSON.parse(await f.text()); let n = 0;
+      Object.entries(obj).forEach(([id, v]) => { if (v && v.r && v.r.kind && !SAVED[id]) { SAVED[id] = v; n++; } });
+      storeSaved(); renderTabs(); render(); $("saved-msg").textContent = `${n}건 가져왔어요`;
+    } catch(err){ $("saved-msg").textContent = "파일을 읽지 못했어요 (내보내기로 만든 파일인지 확인해주세요)"; }
+  };
 }
 
 // ⚠️ 이상 거래 (직거래·토지임대부·시세 대비 지나치게 쌈)
@@ -372,6 +429,7 @@ function noticeCard(n){
 
 function renderTabs(){
   $("tabs").innerHTML = TABS.map(t => {
+    if (t.key === "saved"){ const n = Object.keys(SAVED).length; return `<button class="tab" role="tab" aria-selected="${t.key === tab}" data-k="${t.key}">${t.label}<span class="n">${n}</span></button>`; }
     if (t.key === "links" || t.key === "map") return `<button class="tab" role="tab" aria-selected="${t.key === tab}" data-k="${t.key}">${t.label}</button>`;
     if (t.key === "youth" || t.key === "auction"){
       const pool = t.key === "youth" ? (DATA.notices || []).filter(n => n.youth && n.wanted) : (DATA.auctions || []);
@@ -391,7 +449,7 @@ function renderTabs(){
 }
 
 function fillFilters(){
-  const custom = ["links", "map", "youth", "auction"].includes(tab);
+  const custom = ["links", "map", "youth", "auction", "saved"].includes(tab);
   $("filters").hidden = custom;
   if (custom) return;
   const isN = tab === "notices";
@@ -425,6 +483,7 @@ function render(){
     return;
   }
   if (tab === "youth"){ if (window.renderYouth) renderYouth(DATA, $("list"), $("summary")); return; }
+  if (tab === "saved"){ renderSaved(); return; }
   if (tab === "auction"){ if (window.renderAuction) renderAuction(DATA, $("list"), $("summary")); return; }
   if (tab === "links"){
     const gus = DATA.areas && AREA.mode === "gus" ? DATA.areas.filter(a => AREA.gus.includes(a.code)) : null;
@@ -608,10 +667,16 @@ function finLabel(){ $("fin-open").textContent = HAFin.label(); }
 $("fin-open").onclick = () => HAFin.openSettings();
 document.addEventListener("hafin-change", () => { finLabel(); if (DATA && tab !== "map") render(); });
 $("list").addEventListener("click", e => {
+  const sv = e.target.closest("[data-save]");
+  if (sv && DATA){ toggleSave(sv.dataset.save); return; }
   const b = e.target.closest("[data-fin]");
   if (!b || !DATA) return;
-  const r = ["sale","jeonse","wolse"].flatMap(k => DATA[k] || []).find(x => x.id === b.dataset.fin);
+  const r = findDeal(b.dataset.fin);
   if (r) HAFin.openDetail(r);
+});
+$("list").addEventListener("input", e => {
+  const id = e.target.dataset && e.target.dataset.memo;
+  if (id && SAVED[id]){ SAVED[id].memo = e.target.value.slice(0, 500); storeSaved(); }
 });
 finLabel();
 
