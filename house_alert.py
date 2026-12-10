@@ -514,6 +514,11 @@ def _won_to_man(v) -> int | None:
     return int(s) // 10000 if s else None
 
 
+def _s(v) -> str:
+    """API가 숫자로 주는 값도 글자로 (물건번호·날짜가 숫자로 와서 알림 만들 때 멈춘 적이 있어요)"""
+    return "" if v is None else str(v).strip()
+
+
 def collect_onbid(cfg: dict, key: str) -> list[dict]:
     ac = cfg.get("auction", {})
     max_man = int(ac.get("max_price", 60000))
@@ -558,25 +563,25 @@ def collect_onbid(cfg: dict, key: str) -> list[dict]:
                     bld = _num(it.get("bldSqms"), 0) or 0
                     rec = {
                         "id": f"ONBID|{it.get('cltrMngNo')}|{it.get('pbctCdtnNo')}",
-                        "name": (it.get("onbidCltrNm") or "").strip(),
+                        "name": _s(it.get("onbidCltrNm")),
                         "gu": gu,
                         "dong": it.get("lctnEmdNm") or "",
-                        "use": it.get("cltrUsgSclsCtgrNm") or it.get("cltrUsgMclsCtgrNm") or "",
-                        "kind": it.get("prptDivNm") or "",
-                        "status": it.get("pbctStatNm") or "",
-                        "low": low, "low_text": it.get("lowstBidPrcIndctCont") or "",
+                        "use": _s(it.get("cltrUsgSclsCtgrNm") or it.get("cltrUsgMclsCtgrNm")),
+                        "kind": _s(it.get("prptDivNm")),
+                        "status": _s(it.get("pbctStatNm")),
+                        "low": low, "low_text": _s(it.get("lowstBidPrcIndctCont")),
                         "appraisal": appr,
                         "low_ratio": _num(it.get("apslPrcCtrsLowstBidRto")),
                         "fails": _num(it.get("usbdNft"), 0),
-                        "bid_start": it.get("cltrBidBgngDt") or "",
-                        "bid_end": it.get("cltrBidEndDt") or "",
+                        "bid_start": _s(it.get("cltrBidBgngDt")),
+                        "bid_end": _s(it.get("cltrBidEndDt")),
                         "area": round(float(bld), 2), "pyeong": round(float(bld) / 3.3058, 1) if bld else 0,
                         "share": it.get("alcYn") == "Y",
                         "private_contract": it.get("pvctTrgtYn") == "Y",
-                        "org": it.get("orgNm") or "",
-                        "onbid_no": it.get("onbidCltrno") or "",
-                        "img": it.get("thnlImgUrlAdr") or "",
-                        "handover": it.get("evcRsbyTrgtCont") or "",
+                        "org": _s(it.get("orgNm")),
+                        "onbid_no": _s(it.get("onbidCltrno")),
+                        "img": _s(it.get("thnlImgUrlAdr")),
+                        "handover": _s(it.get("evcRsbyTrgtCont")),
                     }
                     out[rec["id"]] = rec
                 total = _num(body.get("totalCount"), 0) or 0
@@ -670,7 +675,7 @@ def deal_line(r: dict) -> str:
 
 def fmt_dt(s: str) -> str:
     """202611301700 → 11/30 17:00"""
-    s = re.sub(r"[^\d]", "", s or "")
+    s = re.sub(r"[^\d]", "", str(s or ""))
     if len(s) >= 8:
         t = f"{int(s[4:6])}/{int(s[6:8])}"
         return t + (f" {s[8:10]}:{s[10:12]}" if len(s) >= 12 else "")
@@ -717,10 +722,10 @@ def build_message(new: dict[str, list], secrets: dict, cfg: dict, status: dict, 
             any_new = True
             lines += ["", f"<b>🔨 새 공매 물건 ({len(new['auctions'])}건)</b>"]
             for a in new["auctions"][:limit]:
-                low = money(a["low"]) if a.get("low") else (a.get("low_text") or "비공개")
+                low = money(a["low"]) if a.get("low") else str(a.get("low_text") or "비공개")
                 ratio = f" (감정가의 {a['low_ratio']:.0f}%)" if a.get("low_ratio") else ""
-                lines.append(f"• <b>{html.escape(low)}</b>{ratio} | {html.escape(a['use'])} {html.escape(a['name'][:40])}\n"
-                             f"   유찰 {a.get('fails') or 0}회 · 입찰 {fmt_dt(a.get('bid_start'))}~{fmt_dt(a.get('bid_end'))} · 온비드 {html.escape(a.get('onbid_no') or '')}")
+                lines.append(f"• <b>{html.escape(low)}</b>{ratio} | {html.escape(str(a.get('use') or ''))} {html.escape(str(a.get('name') or '')[:40])}\n"
+                             f"   유찰 {a.get('fails') or 0}회 · 입찰 {fmt_dt(a.get('bid_start'))}~{fmt_dt(a.get('bid_end'))} · 온비드 {html.escape(str(a.get('onbid_no') or ''))}")
         if not any_new:
             lines.append("오늘은 조건에 맞는 새 항목이 없어요.")
         if new.get("odd"):
@@ -967,7 +972,15 @@ def run(send_telegram: bool = True) -> None:
             print(f"[경고] {k}: {v.get('errors')}")
 
     if send_telegram and cfg["telegram"]["enabled"]:
-        tg_send(secrets, build_message(new, secrets, cfg, status, first_run, totals))
+        try:
+            msg = build_message(new, secrets, cfg, status, first_run, totals)
+        except Exception as e:   # 알림 문구 오류로 웹사이트 갱신까지 멈추지 않게
+            import traceback
+            traceback.print_exc()
+            msg = f"🏠 <b>집 알림</b> {today}\n⚠️ 알림 메시지를 만들다 오류가 났어요 ({html.escape(type(e).__name__)}). 웹사이트는 갱신했어요."
+            if secrets.get("SITE_URL"):
+                msg += f"\n👉 <a href=\"{secrets['SITE_URL']}\">한눈에 보기</a>"
+        tg_send(secrets, msg)
 
 
 def demo() -> None:
