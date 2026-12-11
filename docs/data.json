@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10 23:19",
- "today": "2026-12-10",
+ "updated": "2026-12-11 23:26",
+ "today": "2026-12-11",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -56,7 +56,7 @@
   },
   "공매(온비드)": {
    "ok": true,
-   "count": 234
+   "count": 231
   }
  },
  "areas": [
@@ -64,201 +64,201 @@
    "code": "11680",
    "gu": "강남구",
    "sale": 142,
-   "jeonse": 132,
-   "wolse": 334,
-   "new": 35
+   "jeonse": 134,
+   "wolse": 343,
+   "new": 12
   },
   {
    "code": "11740",
    "gu": "강동구",
    "sale": 231,
-   "jeonse": 235,
-   "wolse": 441,
-   "new": 51
+   "jeonse": 237,
+   "wolse": 455,
+   "new": 16
   },
   {
    "code": "11305",
    "gu": "강북구",
-   "sale": 222,
-   "jeonse": 154,
-   "wolse": 208,
-   "new": 63
+   "sale": 226,
+   "jeonse": 158,
+   "wolse": 215,
+   "new": 15
   },
   {
    "code": "11500",
    "gu": "강서구",
-   "sale": 413,
-   "jeonse": 530,
-   "wolse": 959,
-   "new": 101
+   "sale": 421,
+   "jeonse": 537,
+   "wolse": 986,
+   "new": 49
   },
   {
    "code": "11620",
    "gu": "관악구",
-   "sale": 338,
-   "jeonse": 116,
-   "wolse": 291,
-   "new": 46
+   "sale": 341,
+   "jeonse": 120,
+   "wolse": 301,
+   "new": 17
   },
   {
    "code": "11215",
    "gu": "광진구",
-   "sale": 105,
-   "jeonse": 206,
-   "wolse": 158,
-   "new": 19
+   "sale": 106,
+   "jeonse": 214,
+   "wolse": 165,
+   "new": 13
   },
   {
    "code": "11530",
    "gu": "구로구",
-   "sale": 349,
-   "jeonse": 237,
-   "wolse": 597,
-   "new": 58
+   "sale": 352,
+   "jeonse": 244,
+   "wolse": 606,
+   "new": 22
   },
   {
    "code": "11545",
    "gu": "금천구",
-   "sale": 212,
-   "jeonse": 243,
-   "wolse": 257,
-   "new": 45
+   "sale": 217,
+   "jeonse": 245,
+   "wolse": 267,
+   "new": 17
   },
   {
    "code": "11350",
    "gu": "노원구",
-   "sale": 611,
-   "jeonse": 586,
-   "wolse": 611,
-   "new": 70
+   "sale": 618,
+   "jeonse": 598,
+   "wolse": 625,
+   "new": 33
   },
   {
    "code": "11320",
    "gu": "도봉구",
-   "sale": 426,
-   "jeonse": 243,
-   "wolse": 373,
-   "new": 33
+   "sale": 432,
+   "jeonse": 249,
+   "wolse": 382,
+   "new": 21
   },
   {
    "code": "11230",
    "gu": "동대문구",
-   "sale": 176,
-   "jeonse": 155,
-   "wolse": 238,
-   "new": 19
+   "sale": 183,
+   "jeonse": 159,
+   "wolse": 243,
+   "new": 14
   },
   {
    "code": "11590",
    "gu": "동작구",
-   "sale": 143,
-   "jeonse": 157,
-   "wolse": 130,
-   "new": 33
+   "sale": 147,
+   "jeonse": 159,
+   "wolse": 134,
+   "new": 10
   },
   {
    "code": "11440",
    "gu": "마포구",
-   "sale": 131,
-   "jeonse": 258,
-   "wolse": 368,
-   "new": 77
+   "sale": 137,
+   "jeonse": 268,
+   "wolse": 385,
+   "new": 32
   },
   {
    "code": "11410",
    "gu": "서대문구",
-   "sale": 139,
-   "jeonse": 136,
-   "wolse": 182,
-   "new": 23
+   "sale": 143,
+   "jeonse": 141,
+   "wolse": 187,
+   "new": 13
   },
   {
    "code": "11650",
    "gu": "서초구",
-   "sale": 119,
-   "jeonse": 139,
-   "wolse": 229,
-   "new": 40
+   "sale": 124,
+   "jeonse": 144,
+   "wolse": 238,
+   "new": 19
   },
   {
    "code": "11200",
    "gu": "성동구",
-   "sale": 73,
-   "jeonse": 82,
-   "wolse": 108,
-   "new": 18
+   "sale": 74,
+   "jeonse": 83,
+   "wolse": 112,
+   "new": 6
   },
   {
    "code": "11290",
    "gu": "성북구",
-   "sale": 167,
-   "jeonse": 161,
-   "wolse": 144,
-   "new": 36
+   "sale": 169,
+   "jeonse": 167,
+   "wolse": 149,
+   "new": 15
   },
   {
    "code": "11710",
    "gu": "송파구",
-   "sale": 296,
-   "jeonse": 440,
-   "wolse": 757,
-   "new": 82
+   "sale": 299,
+   "jeonse": 456,
+   "wolse": 769,
+   "new": 31
   },
   {
    "code": "11470",
    "gu": "양천구",
-   "sale": 245,
-   "jeonse": 368,
-   "wolse": 385,
-   "new": 75
+   "sale": 248,
+   "jeonse": 377,
+   "wolse": 401,
+   "new": 27
   },
   {
    "code": "11560",
    "gu": "영등포구",
-   "sale": 235,
-   "jeonse": 236,
-   "wolse": 357,
-   "new": 42
+   "sale": 237,
+   "jeonse": 244,
+   "wolse": 366,
+   "new": 19
   },
   {
    "code": "11170",
    "gu": "용산구",
    "sale": 46,
    "jeonse": 222,
-   "wolse": 132,
-   "new": 26
+   "wolse": 136,
+   "new": 4
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 388,
-   "jeonse": 369,
-   "wolse": 412,
-   "new": 79
+   "sale": 400,
+   "jeonse": 381,
+   "wolse": 433,
+   "new": 45
   },
   {
    "code": "11110",
    "gu": "종로구",
-   "sale": 50,
-   "jeonse": 55,
-   "wolse": 105,
-   "new": 10
+   "sale": 54,
+   "jeonse": 57,
+   "wolse": 106,
+   "new": 6
   },
   {
    "code": "11140",
    "gu": "중구",
-   "sale": 41,
-   "jeonse": 76,
-   "wolse": 57,
-   "new": 6
+   "sale": 42,
+   "jeonse": 77,
+   "wolse": 58,
+   "new": 2
   },
   {
    "code": "11260",
    "gu": "중랑구",
-   "sale": 368,
-   "jeonse": 209,
-   "wolse": 363,
-   "new": 52
+   "sale": 374,
+   "jeonse": 216,
+   "wolse": 373,
+   "new": 23
   }
  ],
  "favs": [
@@ -281,34 +281,154 @@
  ],
  "notices": [
   {
-   "id": "SH|314752",
+   "id": "SH|314833",
    "source": "SH",
-   "title": "용산국제업무지구 동서방향 연결도로 외 1개소 소규모 환경영향평가용역 사업수행능력평가 업무여유도 자료 게시",
-   "category": "도시환경부",
+   "title": "2027년 송파주거안심종합센터 희망돌보미(사무지원) 최종합격자 안내",
+   "category": "송파주거안심종합센터",
    "status": "",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "deadline": "",
    "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314752",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314833",
    "program": "",
    "youth": false,
    "wanted": false,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
-   "id": "SH|314746",
+   "id": "SH|314832",
    "source": "SH",
-   "title": "(유니버설하우징협동조합) 토지임대부 사회주택 유니버설하우징협동조합 화곡 입주자 모집공고",
-   "category": "안심주택부",
+   "title": "2027년도 금천주거안심종합센터 희망돌보미(사무지원)채용 면접심사 결과 발표 및 임용등록 안내",
+   "category": "금천주거안심종합센터",
    "status": "",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "deadline": "",
    "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314746",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314832",
    "program": "",
    "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-10"
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314828",
+   "source": "SH",
+   "title": "2027년도 금천주거안심종합센터 희망돌보미(사무지원)채용 면접심사 결과 발표 및 임용등록 안내",
+   "category": "금천주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314828",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314817",
+   "source": "SH",
+   "title": "2027년 관악동작주거안심종합센터 희망돌보미 최종 합격자 안내",
+   "category": "관악주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314817",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314815",
+   "source": "SH",
+   "title": "2027년 관악동작주거안심종합센터 희망돌보미 최종 합격자 안내",
+   "category": "관악주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314815",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314808",
+   "source": "SH",
+   "title": "2027년 성동주거안심종합센터 희망돌보미(사무지원) 채용 합격자 명단 발표",
+   "category": "성동주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314808",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314806",
+   "source": "SH",
+   "title": "2027년 구로주거안심종합센터 희망돌보미 최종합격자 공고",
+   "category": "구로주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314806",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314799",
+   "source": "SH",
+   "title": "2027년 동대문주거안심종합센터 희망돌보미(사무지원) 최종합격자 안내",
+   "category": "동대문주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314799",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314789",
+   "source": "SH",
+   "title": "2027년 성북주거안심종합센터 희망돌보미(사무지원 분야) 채용 합격자 명단",
+   "category": "성북주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314789",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314779",
+   "source": "SH",
+   "title": "2027년 강서주거안심종합센터 희망돌보미(사무지원) 최종합격자 발표",
+   "category": "강서주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314779",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-11"
   },
   {
    "id": "SOCO|6935",
@@ -396,96 +516,6 @@
    "first_seen": "2026-12-10"
   },
   {
-   "id": "SH|314598",
-   "source": "SH",
-   "title": "[당첨자발표] 2026년 지원주택 입주자 모집공고(2026. 7. 24.) 당첨자 및 예비자 발표",
-   "category": "매입주택공급부",
-   "status": "",
-   "date": "2026-12-09",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314598",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "id": "SH|314619",
-   "source": "SH",
-   "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
-   "category": "빈집사업부",
-   "status": "",
-   "date": "2026-12-09",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314619",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "id": "SH|314431",
-   "source": "SH",
-   "title": "2026년 가양동 육아 협동조합주택(이음채) 잔여세대 입주자 모집공고(2026. 6. 23.) 예비 3차 당첨자 발표",
-   "category": "맞춤주택공급부",
-   "status": "",
-   "date": "2026-12-08",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314431",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "id": "SH|314596",
-   "source": "SH",
-   "title": "[SH사당 한누리채] 입주안내문 게시",
-   "category": "관악주거안심종합센터",
-   "status": "",
-   "date": "2026-12-08",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314596",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "id": "SH|314591",
-   "source": "SH",
-   "title": "서울주택도시개발공사 공무직(미화원) 최종합격자 발표 및 임용등록 안내 공고",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-08",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314591",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "id": "SH|314590",
-   "source": "SH",
-   "title": "서울주택도시개발공사 임대공급관리원 대체인력 채용 최종합격자 발표 및 임용등록 안내",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-08",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314590",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-08"
-  },
-  {
    "id": "SOCO|6930",
    "source": "청년안심주택",
    "title": "[민간임대] 교대역 도무스서초 최초모집공고",
@@ -514,36 +544,6 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020605&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "program": "행복주택",
    "youth": true,
-   "wanted": false,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "id": "SH|314549",
-   "source": "SH",
-   "title": "홈페이지 일부 서비스 지연 및 중단 가능 안내",
-   "category": "시스템운영부",
-   "status": "",
-   "date": "2026-12-07",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314549",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "id": "SH|314511",
-   "source": "SH",
-   "title": "2026년 일반주택형 미리내집(공공한옥) 잔여세대 입주자 모집공고(2026. 8. 24.) 예비 1차 당첨자 발표",
-   "category": "맞춤주택공급부",
-   "status": "",
-   "date": "2026-12-07",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314511",
-   "program": "",
-   "youth": false,
    "wanted": false,
    "first_seen": "2026-12-07"
   },
@@ -2758,31 +2758,6 @@
    "first_seen": "2026-12-03"
   },
   {
-   "id": "ONBID|2026-10753-002|6185900",
-   "name": "서울특별시 동작구 상도동 7-9 홈씨아트로얄 제3층 제301호",
-   "gu": "동작구",
-   "dong": "상도동",
-   "use": "기타주거용건물",
-   "kind": "압류재산",
-   "status": "입찰준비중",
-   "low": 12060,
-   "low_text": "120600000",
-   "appraisal": 40200,
-   "low_ratio": null,
-   "fails": 5,
-   "bid_start": "202612141400",
-   "bid_end": "202612161700",
-   "area": 45.45,
-   "pyeong": 13.7,
-   "share": false,
-   "private_contract": false,
-   "org": "한국자산관리공사",
-   "onbid_no": "2035011",
-   "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17083749&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "handover": "매수자",
-   "first_seen": "2026-12-03"
-  },
-  {
    "id": "ONBID|2021-02168-412|6243973",
    "name": "서울특별시 영등포구 당산동1가 152 외 2필지 선샤인빌 제2층 제203호",
    "gu": "영등포구",
@@ -3708,31 +3683,6 @@
    "first_seen": "2026-12-03"
   },
   {
-   "id": "ONBID|2026-10753-002|6186035",
-   "name": "서울특별시 동작구 상도동 7-9 홈씨아트로얄 제3층 제301호",
-   "gu": "동작구",
-   "dong": "상도동",
-   "use": "기타주거용건물",
-   "kind": "압류재산",
-   "status": "입찰준비중",
-   "low": 8040,
-   "low_text": "80400000",
-   "appraisal": 40200,
-   "low_ratio": null,
-   "fails": 5,
-   "bid_start": "202612211400",
-   "bid_end": "202612231700",
-   "area": 45.45,
-   "pyeong": 13.7,
-   "share": false,
-   "private_contract": false,
-   "org": "한국자산관리공사",
-   "onbid_no": "2035011",
-   "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17083749&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "handover": "매수자",
-   "first_seen": "2026-12-03"
-  },
-  {
    "id": "ONBID|2026-10816-001|6258272",
    "name": "서울특별시 서초구 서초동 1363-25 한라비발디스튜디오193 제6층 제619호",
    "gu": "서초구",
@@ -4579,31 +4529,6 @@
    "org": "한국자산관리공사",
    "onbid_no": "2036787",
    "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17094197&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "handover": "매수자",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "id": "ONBID|2026-10753-002|6186223",
-   "name": "서울특별시 동작구 상도동 7-9 홈씨아트로얄 제3층 제301호",
-   "gu": "동작구",
-   "dong": "상도동",
-   "use": "기타주거용건물",
-   "kind": "압류재산",
-   "status": "입찰준비중",
-   "low": 4020,
-   "low_text": "40200000",
-   "appraisal": 40200,
-   "low_ratio": null,
-   "fails": 5,
-   "bid_start": "202701041400",
-   "bid_end": "202701061700",
-   "area": 45.45,
-   "pyeong": 13.7,
-   "share": false,
-   "private_contract": false,
-   "org": "한국자산관리공사",
-   "onbid_no": "2035011",
-   "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17083749&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
    "handover": "매수자",
    "first_seen": "2026-12-03"
   },
