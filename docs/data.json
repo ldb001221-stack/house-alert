@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11 23:26",
- "today": "2026-12-11",
+ "updated": "2026-12-12 23:17",
+ "today": "2026-12-12",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -63,201 +63,201 @@
   {
    "code": "11680",
    "gu": "강남구",
-   "sale": 142,
-   "jeonse": 134,
-   "wolse": 343,
-   "new": 12
+   "sale": 145,
+   "jeonse": 141,
+   "wolse": 352,
+   "new": 20
   },
   {
    "code": "11740",
    "gu": "강동구",
-   "sale": 231,
-   "jeonse": 237,
-   "wolse": 455,
-   "new": 16
+   "sale": 237,
+   "jeonse": 245,
+   "wolse": 470,
+   "new": 26
   },
   {
    "code": "11305",
    "gu": "강북구",
-   "sale": 226,
-   "jeonse": 158,
-   "wolse": 215,
-   "new": 15
+   "sale": 232,
+   "jeonse": 160,
+   "wolse": 223,
+   "new": 17
   },
   {
    "code": "11500",
    "gu": "강서구",
-   "sale": 421,
-   "jeonse": 537,
-   "wolse": 986,
-   "new": 49
+   "sale": 432,
+   "jeonse": 552,
+   "wolse": 1001,
+   "new": 34
   },
   {
    "code": "11620",
    "gu": "관악구",
-   "sale": 341,
-   "jeonse": 120,
-   "wolse": 301,
-   "new": 17
+   "sale": 344,
+   "jeonse": 124,
+   "wolse": 310,
+   "new": 16
   },
   {
    "code": "11215",
    "gu": "광진구",
    "sale": 106,
-   "jeonse": 214,
-   "wolse": 165,
-   "new": 13
+   "jeonse": 219,
+   "wolse": 172,
+   "new": 11
   },
   {
    "code": "11530",
    "gu": "구로구",
-   "sale": 352,
-   "jeonse": 244,
-   "wolse": 606,
-   "new": 22
+   "sale": 355,
+   "jeonse": 251,
+   "wolse": 612,
+   "new": 17
   },
   {
    "code": "11545",
    "gu": "금천구",
-   "sale": 217,
-   "jeonse": 245,
-   "wolse": 267,
-   "new": 17
+   "sale": 225,
+   "jeonse": 248,
+   "wolse": 272,
+   "new": 16
   },
   {
    "code": "11350",
    "gu": "노원구",
-   "sale": 618,
-   "jeonse": 598,
-   "wolse": 625,
-   "new": 33
+   "sale": 626,
+   "jeonse": 610,
+   "wolse": 643,
+   "new": 38
   },
   {
    "code": "11320",
    "gu": "도봉구",
-   "sale": 432,
-   "jeonse": 249,
-   "wolse": 382,
-   "new": 21
+   "sale": 437,
+   "jeonse": 255,
+   "wolse": 400,
+   "new": 29
   },
   {
    "code": "11230",
    "gu": "동대문구",
-   "sale": 183,
-   "jeonse": 159,
-   "wolse": 243,
-   "new": 14
+   "sale": 184,
+   "jeonse": 163,
+   "wolse": 247,
+   "new": 9
   },
   {
    "code": "11590",
    "gu": "동작구",
-   "sale": 147,
-   "jeonse": 159,
+   "sale": 150,
+   "jeonse": 161,
    "wolse": 134,
-   "new": 10
+   "new": 6
   },
   {
    "code": "11440",
    "gu": "마포구",
-   "sale": 137,
-   "jeonse": 268,
-   "wolse": 385,
-   "new": 32
+   "sale": 139,
+   "jeonse": 275,
+   "wolse": 399,
+   "new": 26
   },
   {
    "code": "11410",
    "gu": "서대문구",
-   "sale": 143,
-   "jeonse": 141,
-   "wolse": 187,
-   "new": 13
+   "sale": 144,
+   "jeonse": 143,
+   "wolse": 192,
+   "new": 9
   },
   {
    "code": "11650",
    "gu": "서초구",
-   "sale": 124,
-   "jeonse": 144,
-   "wolse": 238,
-   "new": 19
+   "sale": 127,
+   "jeonse": 147,
+   "wolse": 244,
+   "new": 12
   },
   {
    "code": "11200",
    "gu": "성동구",
-   "sale": 74,
-   "jeonse": 83,
-   "wolse": 112,
+   "sale": 75,
+   "jeonse": 85,
+   "wolse": 115,
    "new": 6
   },
   {
    "code": "11290",
    "gu": "성북구",
-   "sale": 169,
-   "jeonse": 167,
-   "wolse": 149,
-   "new": 15
+   "sale": 170,
+   "jeonse": 170,
+   "wolse": 156,
+   "new": 11
   },
   {
    "code": "11710",
    "gu": "송파구",
-   "sale": 299,
-   "jeonse": 456,
-   "wolse": 769,
-   "new": 31
+   "sale": 304,
+   "jeonse": 468,
+   "wolse": 796,
+   "new": 44
   },
   {
    "code": "11470",
    "gu": "양천구",
-   "sale": 248,
-   "jeonse": 377,
-   "wolse": 401,
-   "new": 27
+   "sale": 254,
+   "jeonse": 384,
+   "wolse": 418,
+   "new": 31
   },
   {
    "code": "11560",
    "gu": "영등포구",
-   "sale": 237,
-   "jeonse": 244,
-   "wolse": 366,
-   "new": 19
+   "sale": 240,
+   "jeonse": 250,
+   "wolse": 373,
+   "new": 16
   },
   {
    "code": "11170",
    "gu": "용산구",
-   "sale": 46,
-   "jeonse": 222,
-   "wolse": 136,
-   "new": 4
+   "sale": 47,
+   "jeonse": 226,
+   "wolse": 138,
+   "new": 9
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 400,
-   "jeonse": 381,
-   "wolse": 433,
-   "new": 45
+   "sale": 413,
+   "jeonse": 390,
+   "wolse": 440,
+   "new": 30
   },
   {
    "code": "11110",
    "gu": "종로구",
-   "sale": 54,
+   "sale": 58,
    "jeonse": 57,
-   "wolse": 106,
-   "new": 6
+   "wolse": 111,
+   "new": 10
   },
   {
    "code": "11140",
    "gu": "중구",
-   "sale": 42,
-   "jeonse": 77,
-   "wolse": 58,
-   "new": 2
+   "sale": 46,
+   "jeonse": 78,
+   "wolse": 60,
+   "new": 8
   },
   {
    "code": "11260",
    "gu": "중랑구",
    "sale": 374,
-   "jeonse": 216,
-   "wolse": 373,
+   "jeonse": 224,
+   "wolse": 386,
    "new": 23
   }
  ],
@@ -296,21 +296,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "id": "SH|314832",
-   "source": "SH",
-   "title": "2027년도 금천주거안심종합센터 희망돌보미(사무지원)채용 면접심사 결과 발표 및 임용등록 안내",
-   "category": "금천주거안심종합센터",
-   "status": "",
-   "date": "2026-12-11",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314832",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-11"
-  },
-  {
    "id": "SH|314828",
    "source": "SH",
    "title": "2027년도 금천주거안심종합센터 희망돌보미(사무지원)채용 면접심사 결과 발표 및 임용등록 안내",
@@ -335,21 +320,6 @@
    "deadline": "",
    "region": "서울",
    "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314817",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "SH|314815",
-   "source": "SH",
-   "title": "2027년 관악동작주거안심종합센터 희망돌보미 최종 합격자 안내",
-   "category": "관악주거안심종합센터",
-   "status": "",
-   "date": "2026-12-11",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314815",
    "program": "",
    "youth": false,
    "wanted": false,
@@ -429,6 +399,36 @@
    "youth": false,
    "wanted": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "SH|314773",
+   "source": "SH",
+   "title": "2027년 양천영등포주거안심종합센터 희망돌보미(사무지원)채용 합격자 명단",
+   "category": "양천주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314773",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "id": "SH|314685",
+   "source": "SH",
+   "title": "2027년 중랑.광진주거안심종합센터 희망돌보미(사무지원 분야) 채용 합격자 명단 발표",
+   "category": "중랑주거안심종합센터",
+   "status": "",
+   "date": "2026-12-11",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314685",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-12"
   },
   {
    "id": "SOCO|6935",
