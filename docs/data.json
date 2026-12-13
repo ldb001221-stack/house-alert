@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12 23:17",
- "today": "2026-12-12",
+ "updated": "2026-12-13 21:41",
+ "today": "2026-12-13",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -65,40 +65,40 @@
    "gu": "강남구",
    "sale": 145,
    "jeonse": 141,
-   "wolse": 352,
-   "new": 20
+   "wolse": 353,
+   "new": 1
   },
   {
    "code": "11740",
    "gu": "강동구",
    "sale": 237,
-   "jeonse": 245,
-   "wolse": 470,
-   "new": 26
+   "jeonse": 246,
+   "wolse": 472,
+   "new": 3
   },
   {
    "code": "11305",
    "gu": "강북구",
    "sale": 232,
-   "jeonse": 160,
+   "jeonse": 161,
    "wolse": 223,
-   "new": 17
+   "new": 1
   },
   {
    "code": "11500",
    "gu": "강서구",
    "sale": 432,
    "jeonse": 552,
-   "wolse": 1001,
-   "new": 34
+   "wolse": 1002,
+   "new": 2
   },
   {
    "code": "11620",
    "gu": "관악구",
    "sale": 344,
    "jeonse": 124,
-   "wolse": 310,
-   "new": 16
+   "wolse": 311,
+   "new": 1
   },
   {
    "code": "11215",
@@ -106,15 +106,15 @@
    "sale": 106,
    "jeonse": 219,
    "wolse": 172,
-   "new": 11
+   "new": 0
   },
   {
    "code": "11530",
    "gu": "구로구",
    "sale": 355,
-   "jeonse": 251,
-   "wolse": 612,
-   "new": 17
+   "jeonse": 252,
+   "wolse": 613,
+   "new": 2
   },
   {
    "code": "11545",
@@ -122,63 +122,63 @@
    "sale": 225,
    "jeonse": 248,
    "wolse": 272,
-   "new": 16
+   "new": 0
   },
   {
    "code": "11350",
    "gu": "노원구",
    "sale": 626,
-   "jeonse": 610,
-   "wolse": 643,
-   "new": 38
+   "jeonse": 612,
+   "wolse": 648,
+   "new": 7
   },
   {
    "code": "11320",
    "gu": "도봉구",
    "sale": 437,
    "jeonse": 255,
-   "wolse": 400,
-   "new": 29
+   "wolse": 401,
+   "new": 1
   },
   {
    "code": "11230",
    "gu": "동대문구",
    "sale": 184,
-   "jeonse": 163,
-   "wolse": 247,
-   "new": 9
+   "jeonse": 164,
+   "wolse": 248,
+   "new": 1
   },
   {
    "code": "11590",
    "gu": "동작구",
    "sale": 150,
-   "jeonse": 161,
+   "jeonse": 162,
    "wolse": 134,
-   "new": 6
+   "new": 1
   },
   {
    "code": "11440",
    "gu": "마포구",
    "sale": 139,
-   "jeonse": 275,
-   "wolse": 399,
-   "new": 26
+   "jeonse": 277,
+   "wolse": 401,
+   "new": 4
   },
   {
    "code": "11410",
    "gu": "서대문구",
    "sale": 144,
-   "jeonse": 143,
+   "jeonse": 144,
    "wolse": 192,
-   "new": 9
+   "new": 1
   },
   {
    "code": "11650",
    "gu": "서초구",
    "sale": 127,
    "jeonse": 147,
-   "wolse": 244,
-   "new": 12
+   "wolse": 246,
+   "new": 2
   },
   {
    "code": "11200",
@@ -186,39 +186,39 @@
    "sale": 75,
    "jeonse": 85,
    "wolse": 115,
-   "new": 6
+   "new": 0
   },
   {
    "code": "11290",
    "gu": "성북구",
    "sale": 170,
    "jeonse": 170,
-   "wolse": 156,
-   "new": 11
+   "wolse": 157,
+   "new": 1
   },
   {
    "code": "11710",
    "gu": "송파구",
    "sale": 304,
-   "jeonse": 468,
+   "jeonse": 469,
    "wolse": 796,
-   "new": 44
+   "new": 1
   },
   {
    "code": "11470",
    "gu": "양천구",
    "sale": 254,
    "jeonse": 384,
-   "wolse": 418,
-   "new": 31
+   "wolse": 420,
+   "new": 2
   },
   {
    "code": "11560",
    "gu": "영등포구",
    "sale": 240,
    "jeonse": 250,
-   "wolse": 373,
-   "new": 16
+   "wolse": 375,
+   "new": 2
   },
   {
    "code": "11170",
@@ -226,15 +226,15 @@
    "sale": 47,
    "jeonse": 226,
    "wolse": 138,
-   "new": 9
+   "new": 0
   },
   {
    "code": "11380",
    "gu": "은평구",
    "sale": 413,
-   "jeonse": 390,
+   "jeonse": 391,
    "wolse": 440,
-   "new": 30
+   "new": 1
   },
   {
    "code": "11110",
@@ -242,23 +242,23 @@
    "sale": 58,
    "jeonse": 57,
    "wolse": 111,
-   "new": 10
+   "new": 0
   },
   {
    "code": "11140",
    "gu": "중구",
-   "sale": 46,
+   "sale": 45,
    "jeonse": 78,
    "wolse": 60,
-   "new": 8
+   "new": 0
   },
   {
    "code": "11260",
    "gu": "중랑구",
    "sale": 374,
    "jeonse": 224,
-   "wolse": 386,
-   "new": 23
+   "wolse": 389,
+   "new": 3
   }
  ],
  "favs": [
