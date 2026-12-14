@@ -45,6 +45,7 @@ SEOUL_GU = {
     "11620": "관악구", "11650": "서초구", "11680": "강남구", "11710": "송파구", "11740": "강동구",
 }
 DEAL_PREFIXES = ("sale|", "jeonse|", "wolse|")
+DEAL_BUDGET_MIN = 32   # 실거래 수집에 쓸 최대 시간(분). 넘으면 남은 건 어제 데이터로 (실행 제한 60분 안에 저장까지 끝내려고)
 
 KST = dt.timezone(dt.timedelta(hours=9))
 UA = "house-alert/1.0 (personal use)"
@@ -94,7 +95,7 @@ def http_get(url: str, params: dict | None = None, timeout: int = 30) -> str:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     last = None
-    for attempt in range(4):
+    for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 charset = r.headers.get_content_charset() or "utf-8"
@@ -106,7 +107,8 @@ def http_get(url: str, params: dict | None = None, timeout: int = 30) -> str:
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, OSError) as e:
             # 서버가 응답 없이 연결을 끊는 일(RemoteDisconnected)이 가끔 있어서 다시 시도해요
             last = e
-        time.sleep(3 * 2 ** attempt)   # 3, 6, 12, 24초
+        if attempt < 2:
+            time.sleep(4 + attempt * 6)   # 4초, 10초 쉬고 다시
     raise RuntimeError(f"접속 실패: {last}")
 
 
@@ -340,16 +342,33 @@ def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
             for ym in months:
                 jobs.append((htype, deal, path, name_fields, region, ym))
 
+    # 서버가 아주 느리거나 계속 끊길 때도 정해진 시간 안에 끝내고 저장까지 하도록
+    deadline = time.monotonic() + DEAL_BUDGET_MIN * 60
+
     def run_jobs(todo: list) -> list:
         nonlocal calls
         failed = []
-        for job in todo:
+        streak = 0
+        for i, job in enumerate(todo):
             htype, deal, path, name_fields, region, ym = job
+            if time.monotonic() > deadline:
+                failed += [(j, "시간 초과로 건너뜀 (서버 응답 지연)") for j in todo[i:]]
+                print(f"[중단] 실거래가 수집 시간({DEAL_BUDGET_MIN}분) 초과 → 남은 {len(todo) - i}건은 어제 데이터로")
+                break
             try:
                 items = molit_fetch(key, path, region["code"], ym)
                 calls += 1
+                streak = 0
             except Exception as e:
                 failed.append((job, str(e)))
+                streak += 1
+                if streak in (8, 16):   # 연속 실패: 서버가 잠깐 막힌 것 같으면 쉬었다가
+                    print(f"[대기] 연속 {streak}건 실패 → 1분 쉬기")
+                    time.sleep(60)
+                elif streak >= 24:
+                    failed += [(j, "서버 불안정으로 건너뜀") for j in todo[i + 1:]]
+                    print(f"[중단] 연속 {streak}건 실패 → 남은 {len(todo) - i - 1}건은 어제 데이터로")
+                    break
                 continue
             for it in items:
                 rec = to_record(it, htype, deal, name_fields, region, cfg)
@@ -360,8 +379,8 @@ def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
         return failed
 
     failed = run_jobs(jobs)
-    if failed:   # 서버가 잠깐 불안정했을 수 있어서, 1분 쉬고 실패한 것만 한 번 더
-        print(f"[재시도] 실거래가 {len(failed)}건 실패 → 1분 뒤 다시 시도")
+    if failed and calls and time.monotonic() + 120 < deadline:   # (전부 실패면 서버가 막힌 거라 건너뜀) 서버가 잠깐 불안정했을 수 있어서, 1분 쉬고 실패한 것만 한 번 더
+        print(f"[재시도] 실거래가 {len(failed)}건 실패 → 1분 뒤 다시 시도", flush=True)
         time.sleep(60)
         failed = run_jobs([j for j, _ in failed])
     # 그래도 실패한 구·월은 어제 데이터를 그대로 보여줘요 (웹에서 거래가 사라지지 않게)
