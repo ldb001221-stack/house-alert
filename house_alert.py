@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import http.client
 import json
 import os
 import re
@@ -93,19 +94,19 @@ def http_get(url: str, params: dict | None = None, timeout: int = 30) -> str:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     last = None
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 charset = r.headers.get_content_charset() or "utf-8"
                 return r.read().decode(charset, "replace")
         except urllib.error.HTTPError as e:
-            if 400 <= e.code < 500:   # 권한·요청 오류는 다시 해도 같아서 바로 알려요
+            if 400 <= e.code < 500 and e.code != 429:   # 권한·요청 오류는 다시 해도 같아서 바로 알려요
                 raise RuntimeError(f"HTTP {e.code} (권한 없음 또는 잘못된 요청)")
             last = e
-            time.sleep(2 + attempt * 3)
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, OSError) as e:
+            # 서버가 응답 없이 연결을 끊는 일(RemoteDisconnected)이 가끔 있어서 다시 시도해요
             last = e
-            time.sleep(2 + attempt * 3)
+        time.sleep(3 * 2 ** attempt)   # 3, 6, 12, 24초
     raise RuntimeError(f"접속 실패: {last}")
 
 
@@ -328,8 +329,8 @@ def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
     want_rent = cfg["jeonse"]["enabled"] or cfg["wolse"]["enabled"]
     months = recent_months(cfg["common"]["months_back"])
     out: dict[str, dict] = {}
-    errors = []
     calls = 0
+    jobs = []
     for (htype, deal), (path, name_fields) in MOLIT_APIS.items():
         if htype not in cfg["common"]["house_types"]:
             continue
@@ -337,20 +338,49 @@ def collect_deals(cfg: dict, key: str, status: dict) -> list[dict]:
             continue
         for region in deal_regions(cfg):
             for ym in months:
-                try:
-                    items = molit_fetch(key, path, region["code"], ym)
-                    calls += 1
-                except Exception as e:
-                    errors.append(f"{htype} {'매매' if deal == 'trade' else '전월세'} {region['gu']} {ym}: {e}")
-                    continue
-                for it in items:
-                    rec = to_record(it, htype, deal, name_fields, region, cfg)
-                    if rec and passes(rec, cfg, collect=True):
-                        rec["match"] = passes(rec, cfg)   # 알림 가격 조건에 맞는지
-                        out[rec["id"]] = rec
-                time.sleep(0.2)
+                jobs.append((htype, deal, path, name_fields, region, ym))
+
+    def run_jobs(todo: list) -> list:
+        nonlocal calls
+        failed = []
+        for job in todo:
+            htype, deal, path, name_fields, region, ym = job
+            try:
+                items = molit_fetch(key, path, region["code"], ym)
+                calls += 1
+            except Exception as e:
+                failed.append((job, str(e)))
+                continue
+            for it in items:
+                rec = to_record(it, htype, deal, name_fields, region, cfg)
+                if rec and passes(rec, cfg, collect=True):
+                    rec["match"] = passes(rec, cfg)   # 알림 가격 조건에 맞는지
+                    out[rec["id"]] = rec
+            time.sleep(0.2)
+        return failed
+
+    failed = run_jobs(jobs)
+    if failed:   # 서버가 잠깐 불안정했을 수 있어서, 1분 쉬고 실패한 것만 한 번 더
+        print(f"[재시도] 실거래가 {len(failed)}건 실패 → 1분 뒤 다시 시도")
+        time.sleep(60)
+        failed = run_jobs([j for j, _ in failed])
+    # 그래도 실패한 구·월은 어제 데이터를 그대로 보여줘요 (웹에서 거래가 사라지지 않게)
+    kept = 0
+    if failed:
+        prev = {}
+        for f in DEALS_DIR.glob("*.json"):
+            d = load_json(f, {})
+            for k in ("sale", "jeonse", "wolse"):
+                for r in d.get(k, []):
+                    prev.setdefault((r.get("code"), r.get("htype"), "trade" if k == "sale" else "rent", r.get("date", "")[:7].replace("-", "")), []).append(r)
+        for (htype, deal, *_rest, region, ym), _ in failed:
+            for r in prev.get((region["code"], htype, deal, ym), []):
+                if r["id"] not in out:
+                    out[r["id"]] = r
+                    kept += 1
+    errors = [f"{j[0]} {'매매' if j[1] == 'trade' else '전월세'} {j[4]['gu']} {j[5]}: {e}" for j, e in failed]
     status["실거래가"] = {"ok": not errors, "calls": calls, "errors": errors[:10],
-                       "error_count": len(errors)}
+                       "error_count": len(errors), "kept_prev": kept}
     return list(out.values())
 
 
@@ -732,7 +762,8 @@ def build_message(new: dict[str, list], secrets: dict, cfg: dict, status: dict, 
             lines += ["", f"<i>직거래·시세 대비 지나치게 싼 거래 {len(new['odd'])}건은 알림에서 뺐어요 (웹사이트에 ⚠️ 표시로 나와요)</i>"]
         if new.get("elsewhere"):
             lines += ["", f"<i>관심 지역 밖 서울 신규 거래 {new['elsewhere']}건은 웹사이트에서 지역을 골라 보세요</i>"]
-    errs = [f"{k}: {v.get('error_count', 1)}건 오류" for k, v in status.items() if not v.get("ok")]
+    errs = [f"{k}: {v.get('error_count', 1)}건 오류" + (" (그 부분은 어제 데이터로 표시)" if v.get("kept_prev") else "")
+            for k, v in status.items() if not v.get("ok")]
     if errs:
         lines += ["", "⚠️ 일부 수집 실패 — " + ", ".join(errs)]
     if site:
