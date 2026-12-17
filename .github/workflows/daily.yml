@@ -20,7 +20,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +35,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SILENT_FLAG: ${{ inputs.silent && '--silent' || '' }}
-        run: python house_alert.py $SILENT_FLAG
+        run: python -u house_alert.py $SILENT_FLAG
 
       - name: 결과 저장 (웹사이트 갱신)
         run: |
