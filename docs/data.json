@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 08:51",
+ "updated": "2026-12-18 13:45",
  "today": "2026-12-18",
  "criteria": {
   "regions": [
@@ -37,22 +37,11 @@
  },
  "status": {
   "실거래가": {
-   "ok": false,
-   "calls": 377,
-   "errors": [
-    "아파트 매매 성동구 202610: 접속 실패: <urlopen error _ssl.c:994: The handshake operation timed out>",
-    "빌라 전월세 중구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 용산구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 용산구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 용산구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 성동구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 성동구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 성동구 202610: 시간 초과로 건너뜀 (서버 응답 지연)"
-   ],
-   "error_count": 73,
-   "kept_prev": 7951
+   "ok": true,
+   "calls": 450,
+   "errors": [],
+   "error_count": 0,
+   "kept_prev": 0
   },
   "LH": {
    "ok": true,
@@ -76,177 +65,177 @@
    "code": "11680",
    "gu": "강남구",
    "sale": 157,
-   "jeonse": 155,
-   "wolse": 386,
-   "new": 5
+   "jeonse": 161,
+   "wolse": 390,
+   "new": 15
   },
   {
    "code": "11740",
    "gu": "강동구",
    "sale": 245,
-   "jeonse": 267,
-   "wolse": 535,
-   "new": 16
+   "jeonse": 272,
+   "wolse": 542,
+   "new": 27
   },
   {
    "code": "11305",
    "gu": "강북구",
    "sale": 252,
-   "jeonse": 169,
-   "wolse": 239,
-   "new": 17
+   "jeonse": 172,
+   "wolse": 241,
+   "new": 22
   },
   {
    "code": "11500",
    "gu": "강서구",
    "sale": 464,
-   "jeonse": 594,
-   "wolse": 1068,
-   "new": 17
+   "jeonse": 600,
+   "wolse": 1073,
+   "new": 28
   },
   {
    "code": "11620",
    "gu": "관악구",
    "sale": 362,
-   "jeonse": 135,
-   "wolse": 343,
-   "new": 2
+   "jeonse": 137,
+   "wolse": 345,
+   "new": 6
   },
   {
    "code": "11215",
    "gu": "광진구",
    "sale": 108,
-   "jeonse": 236,
-   "wolse": 194,
-   "new": 1
+   "jeonse": 240,
+   "wolse": 197,
+   "new": 8
   },
   {
    "code": "11530",
    "gu": "구로구",
    "sale": 362,
-   "jeonse": 273,
-   "wolse": 671,
-   "new": 10
+   "jeonse": 275,
+   "wolse": 673,
+   "new": 14
   },
   {
    "code": "11545",
    "gu": "금천구",
    "sale": 316,
-   "jeonse": 261,
-   "wolse": 300,
-   "new": 5
+   "jeonse": 262,
+   "wolse": 304,
+   "new": 10
   },
   {
    "code": "11350",
    "gu": "노원구",
    "sale": 666,
    "jeonse": 659,
-   "wolse": 710,
-   "new": 41
+   "wolse": 713,
+   "new": 44
   },
   {
    "code": "11320",
    "gu": "도봉구",
    "sale": 451,
    "jeonse": 277,
-   "wolse": 456,
-   "new": 11
+   "wolse": 460,
+   "new": 15
   },
   {
    "code": "11230",
    "gu": "동대문구",
    "sale": 192,
-   "jeonse": 178,
-   "wolse": 277,
-   "new": 5
+   "jeonse": 181,
+   "wolse": 283,
+   "new": 14
   },
   {
    "code": "11590",
    "gu": "동작구",
    "sale": 159,
-   "jeonse": 179,
-   "wolse": 157,
-   "new": 4
+   "jeonse": 185,
+   "wolse": 158,
+   "new": 12
   },
   {
    "code": "11440",
    "gu": "마포구",
    "sale": 143,
-   "jeonse": 308,
-   "wolse": 466,
-   "new": 28
+   "jeonse": 312,
+   "wolse": 470,
+   "new": 36
   },
   {
    "code": "11410",
    "gu": "서대문구",
    "sale": 154,
-   "jeonse": 157,
-   "wolse": 203,
-   "new": 2
+   "jeonse": 161,
+   "wolse": 211,
+   "new": 14
   },
   {
    "code": "11650",
    "gu": "서초구",
    "sale": 138,
-   "jeonse": 157,
-   "wolse": 272,
-   "new": 6
+   "jeonse": 158,
+   "wolse": 276,
+   "new": 11
   },
   {
    "code": "11200",
    "gu": "성동구",
    "sale": 77,
-   "jeonse": 95,
+   "jeonse": 96,
    "wolse": 124,
-   "new": 0
+   "new": 1
   },
   {
    "code": "11290",
    "gu": "성북구",
    "sale": 190,
-   "jeonse": 186,
-   "wolse": 179,
-   "new": 6
+   "jeonse": 192,
+   "wolse": 181,
+   "new": 14
   },
   {
    "code": "11710",
    "gu": "송파구",
    "sale": 320,
-   "jeonse": 506,
-   "wolse": 863,
-   "new": 15
+   "jeonse": 516,
+   "wolse": 870,
+   "new": 32
   },
   {
    "code": "11470",
    "gu": "양천구",
    "sale": 264,
-   "jeonse": 420,
-   "wolse": 468,
-   "new": 17
+   "jeonse": 422,
+   "wolse": 472,
+   "new": 23
   },
   {
    "code": "11560",
    "gu": "영등포구",
    "sale": 247,
-   "jeonse": 273,
-   "wolse": 411,
-   "new": 11
+   "jeonse": 275,
+   "wolse": 412,
+   "new": 14
   },
   {
    "code": "11170",
    "gu": "용산구",
    "sale": 47,
-   "jeonse": 249,
-   "wolse": 141,
-   "new": 0
+   "jeonse": 251,
+   "wolse": 142,
+   "new": 3
   },
   {
    "code": "11380",
    "gu": "은평구",
    "sale": 438,
-   "jeonse": 424,
-   "wolse": 491,
-   "new": 10
+   "jeonse": 431,
+   "wolse": 498,
+   "new": 24
   },
   {
    "code": "11110",
@@ -260,17 +249,17 @@
    "code": "11140",
    "gu": "중구",
    "sale": 51,
-   "jeonse": 83,
+   "jeonse": 84,
    "wolse": 68,
-   "new": 5
+   "new": 6
   },
   {
    "code": "11260",
    "gu": "중랑구",
    "sale": 399,
-   "jeonse": 241,
-   "wolse": 430,
-   "new": 10
+   "jeonse": 243,
+   "wolse": 435,
+   "new": 17
   }
  ],
  "favs": [
@@ -292,6 +281,66 @@
   }
  ],
  "notices": [
+  {
+   "id": "SH|315139",
+   "source": "SH",
+   "title": "서울주택도시개발공사 전문직(경영전문가) 자산운용본부장 채용 서류심사 합격자 발표 및 면접시험 공고",
+   "category": "인사부",
+   "status": "",
+   "date": "2026-12-18",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315139",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "SH|315138",
+   "source": "SH",
+   "title": "서울주택도시개발공사 전문직(경영전문가) 도시활성화본부장 채용 서류심사 합격자 발표 및 면접시험 공고",
+   "category": "인사부",
+   "status": "",
+   "date": "2026-12-18",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315138",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "SH|315136",
+   "source": "SH",
+   "title": "서울주택도시개발공사 전문직(연구경영전문가) 채용공고",
+   "category": "인사부",
+   "status": "",
+   "date": "2026-12-18",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315136",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "SH|315132",
+   "source": "SH",
+   "title": "[입주안내문] 힐스테이트 동작시그니처(수정 게시)",
+   "category": "관악주거안심종합센터",
+   "status": "",
+   "date": "2026-12-18",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315132",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-18"
+  },
   {
    "id": "SH|315114",
    "source": "SH",
@@ -381,51 +430,6 @@
    "youth": false,
    "wanted": false,
    "first_seen": "2026-12-18"
-  },
-  {
-   "id": "SH|314748",
-   "source": "SH",
-   "title": "중계본동 주택재개발정비사업 3차 보상계획 공고 및 열람",
-   "category": "정비사업지원부",
-   "status": "",
-   "date": "2026-12-17",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314748",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "id": "SH|315082",
-   "source": "SH",
-   "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
-   "category": "빈집사업부",
-   "status": "",
-   "date": "2026-12-17",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315082",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "id": "SH|315054",
-   "source": "SH",
-   "title": "서울서리풀1 공공주택지구 사업시행자 감정평가법인등 선정 결과 안내",
-   "category": "보상1부",
-   "status": "",
-   "date": "2026-12-17",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315054",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-17"
   },
   {
    "id": "SOCO|6945",
@@ -596,21 +600,6 @@
    "youth": true,
    "wanted": true,
    "first_seen": "2026-12-18"
-  },
-  {
-   "id": "SH|314830",
-   "source": "SH",
-   "title": "행복주택 예비당첨자 게시",
-   "category": "공공주택공급부",
-   "status": "",
-   "date": "2026-12-16",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=314830",
-   "program": "행복주택",
-   "youth": true,
-   "wanted": false,
-   "first_seen": "2026-12-17"
   },
   {
    "id": "SOCO|6935",
