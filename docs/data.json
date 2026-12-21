@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20 13:25",
- "today": "2026-12-20",
+ "updated": "2026-12-21 13:51",
+ "today": "2026-12-21",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -38,28 +38,25 @@
  "status": {
   "실거래가": {
    "ok": false,
-   "calls": 0,
+   "calls": 385,
    "errors": [
-    "아파트 매매 종로구 202612: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 종로구 202611: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 종로구 202610: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 중구 202612: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 중구 202611: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 중구 202610: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 용산구 202612: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 용산구 202611: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 용산구 202610: 접속 실패: <urlopen error timed out>",
-    "아파트 매매 성동구 202612: 접속 실패: <urlopen error timed out>"
+    "빌라 전월세 성동구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 성동구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 광진구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 광진구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 광진구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 동대문구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 동대문구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 동대문구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 중랑구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 전월세 중랑구 202611: 시간 초과로 건너뜀 (서버 응답 지연)"
    ],
-   "error_count": 450,
-   "kept_prev": 23827
+   "error_count": 65,
+   "kept_prev": 7861
   },
   "LH": {
-   "ok": false,
-   "errors": [
-    "접속 실패: <urlopen error timed out>"
-   ],
-   "error_count": 1
+   "ok": true,
+   "count": 9
   },
   "SH": {
    "ok": true,
@@ -70,30 +67,26 @@
    "count": 20
   },
   "공매(온비드)": {
-   "ok": false,
-   "errors": [
-    "접속 실패: <urlopen error timed out>"
-   ],
-   "error_count": 1,
-   "setup": true
+   "ok": true,
+   "count": 209
   }
  },
  "areas": [
   {
    "code": "11680",
    "gu": "강남구",
-   "sale": 158,
-   "jeonse": 161,
-   "wolse": 396,
-   "new": 0
+   "sale": 159,
+   "jeonse": 162,
+   "wolse": 397,
+   "new": 3
   },
   {
    "code": "11740",
    "gu": "강동구",
-   "sale": 252,
+   "sale": 250,
    "jeonse": 273,
-   "wolse": 546,
-   "new": 0
+   "wolse": 547,
+   "new": 1
   },
   {
    "code": "11305",
@@ -107,17 +100,17 @@
    "code": "11500",
    "gu": "강서구",
    "sale": 481,
-   "jeonse": 615,
-   "wolse": 1099,
-   "new": 0
+   "jeonse": 616,
+   "wolse": 1113,
+   "new": 15
   },
   {
    "code": "11620",
    "gu": "관악구",
    "sale": 364,
    "jeonse": 140,
-   "wolse": 357,
-   "new": 0
+   "wolse": 363,
+   "new": 6
   },
   {
    "code": "11215",
@@ -132,8 +125,8 @@
    "gu": "구로구",
    "sale": 369,
    "jeonse": 280,
-   "wolse": 689,
-   "new": 0
+   "wolse": 692,
+   "new": 4
   },
   {
    "code": "11545",
@@ -147,49 +140,49 @@
    "code": "11350",
    "gu": "노원구",
    "sale": 677,
-   "jeonse": 670,
-   "wolse": 731,
-   "new": 0
+   "jeonse": 671,
+   "wolse": 733,
+   "new": 3
   },
   {
    "code": "11320",
    "gu": "도봉구",
    "sale": 460,
    "jeonse": 282,
-   "wolse": 466,
-   "new": 0
+   "wolse": 467,
+   "new": 1
   },
   {
    "code": "11230",
    "gu": "동대문구",
-   "sale": 193,
+   "sale": 194,
    "jeonse": 188,
-   "wolse": 291,
-   "new": 0
+   "wolse": 301,
+   "new": 11
   },
   {
    "code": "11590",
    "gu": "동작구",
    "sale": 164,
    "jeonse": 190,
-   "wolse": 167,
-   "new": 0
+   "wolse": 168,
+   "new": 1
   },
   {
    "code": "11440",
    "gu": "마포구",
    "sale": 147,
-   "jeonse": 319,
+   "jeonse": 320,
    "wolse": 477,
-   "new": 0
+   "new": 1
   },
   {
    "code": "11410",
    "gu": "서대문구",
    "sale": 154,
    "jeonse": 163,
-   "wolse": 218,
-   "new": 0
+   "wolse": 220,
+   "new": 2
   },
   {
    "code": "11650",
@@ -204,8 +197,8 @@
    "gu": "성동구",
    "sale": 77,
    "jeonse": 98,
-   "wolse": 127,
-   "new": 0
+   "wolse": 129,
+   "new": 2
   },
   {
    "code": "11290",
@@ -220,48 +213,48 @@
    "gu": "송파구",
    "sale": 323,
    "jeonse": 518,
-   "wolse": 875,
-   "new": 0
+   "wolse": 876,
+   "new": 1
   },
   {
    "code": "11470",
    "gu": "양천구",
-   "sale": 270,
+   "sale": 271,
    "jeonse": 427,
    "wolse": 479,
-   "new": 0
+   "new": 1
   },
   {
    "code": "11560",
    "gu": "영등포구",
    "sale": 251,
    "jeonse": 285,
-   "wolse": 429,
-   "new": 0
+   "wolse": 433,
+   "new": 4
   },
   {
    "code": "11170",
    "gu": "용산구",
    "sale": 47,
    "jeonse": 255,
-   "wolse": 144,
-   "new": 0
+   "wolse": 145,
+   "new": 1
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 442,
-   "jeonse": 440,
+   "sale": 453,
+   "jeonse": 441,
    "wolse": 509,
-   "new": 0
+   "new": 12
   },
   {
    "code": "11110",
    "gu": "종로구",
-   "sale": 67,
+   "sale": 66,
    "jeonse": 65,
-   "wolse": 130,
-   "new": 0
+   "wolse": 133,
+   "new": 3
   },
   {
    "code": "11140",
@@ -276,8 +269,8 @@
    "gu": "중랑구",
    "sale": 401,
    "jeonse": 255,
-   "wolse": 442,
-   "new": 0
+   "wolse": 453,
+   "new": 11
   }
  ],
  "favs": [
@@ -299,6 +292,51 @@
   }
  ],
  "notices": [
+  {
+   "id": "SH|315160",
+   "source": "SH",
+   "title": "제9차 장기전세주택2(미리내집) 입주자 모집 공고(2026. 12. 21.)",
+   "category": "미리내집공급부",
+   "status": "",
+   "date": "2026-12-21",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315160",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-21"
+  },
+  {
+   "id": "SH|315241",
+   "source": "SH",
+   "title": "서울주택도시개발공사 전문직(홍보전문가) 채용 공고",
+   "category": "인사부",
+   "status": "",
+   "date": "2026-12-21",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315241",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-21"
+  },
+  {
+   "id": "SH|315216",
+   "source": "SH",
+   "title": "개포 구룡마을 주상복합(F2) 설계공모 심사결과",
+   "category": "건축설계1부",
+   "status": "",
+   "date": "2026-12-18",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315216",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-21"
+  },
   {
    "id": "SH|315159",
    "source": "SH",
@@ -399,51 +437,6 @@
    "deadline": "",
    "region": "서울",
    "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315139",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "id": "SH|315138",
-   "source": "SH",
-   "title": "서울주택도시개발공사 전문직(경영전문가) 도시활성화본부장 채용 서류심사 합격자 발표 및 면접시험 공고",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315138",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "id": "SH|315136",
-   "source": "SH",
-   "title": "서울주택도시개발공사 전문직(연구경영전문가) 채용공고",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315136",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "id": "SH|315132",
-   "source": "SH",
-   "title": "[입주안내문] 힐스테이트 동작시그니처(수정 게시)",
-   "category": "관악주거안심종합센터",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315132",
    "program": "",
    "youth": false,
    "wanted": false,
@@ -737,6 +730,66 @@
    "first_seen": "2026-12-07"
   },
   {
+   "id": "LH|2015122300021160",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021163",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021157",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021156",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
    "id": "SOCO|6929",
    "source": "청년안심주택",
    "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
@@ -801,66 +854,6 @@
    "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6926&menuNo=400008",
    "program": "청년안심주택",
    "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021160",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021163",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021157",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021156",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "",
-   "youth": false,
    "wanted": true,
    "first_seen": "2026-12-04"
   },
@@ -2433,7 +2426,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 40300,
    "low_text": "403000000",
    "appraisal": 37300,
@@ -2458,7 +2451,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 40300,
    "low_text": "403000000",
    "appraisal": 38200,
@@ -2483,7 +2476,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 40300,
    "low_text": "403000000",
    "appraisal": 38200,
@@ -2508,7 +2501,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 43300,
    "low_text": "433000000",
    "appraisal": 43300,
@@ -2533,7 +2526,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 43300,
    "low_text": "433000000",
    "appraisal": 43300,
@@ -2558,7 +2551,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 43200,
    "low_text": "432000000",
    "appraisal": 43200,
@@ -2583,7 +2576,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 43300,
    "low_text": "433000000",
    "appraisal": 43200,
@@ -2608,7 +2601,7 @@
    "dong": "당산동1가",
    "use": "오피스텔",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 43300,
    "low_text": "433000000",
    "appraisal": 43300,
@@ -2633,7 +2626,7 @@
    "dong": "당산동1가",
    "use": "다세대주택",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰마감",
    "low": 42500,
    "low_text": "425000000",
    "appraisal": 41700,
@@ -3108,7 +3101,7 @@
    "dong": "봉천동",
    "use": "다세대주택",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 31100,
    "low_text": "311000000",
    "appraisal": 31100,
@@ -3133,7 +3126,7 @@
    "dong": "상도동",
    "use": "다세대주택",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 18040,
    "low_text": "180400000",
    "appraisal": 45100,
@@ -3158,7 +3151,7 @@
    "dong": "서초동",
    "use": "기타주거용건물",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 27100,
    "low_text": "271000000",
    "appraisal": 27100,
@@ -3183,7 +3176,7 @@
    "dong": "당산동1가",
    "use": "기타주거용건물",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 24952,
    "low_text": "249520000",
    "appraisal": 31190,
@@ -3208,7 +3201,7 @@
    "dong": "영등포동8가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 12600,
    "low_text": "126000000",
    "appraisal": 12600,
@@ -3233,7 +3226,7 @@
    "dong": "영등포동8가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 12600,
    "low_text": "126000000",
    "appraisal": 12600,
@@ -3258,7 +3251,7 @@
    "dong": "신길동",
    "use": "도시형생활주택",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 33574,
    "low_text": "335740000",
    "appraisal": 49500,
@@ -3283,7 +3276,7 @@
    "dong": "신길동",
    "use": "도시형생활주택",
    "kind": "기타일반재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 32217,
    "low_text": "322170000",
    "appraisal": 47500,
@@ -3308,7 +3301,7 @@
    "dong": "여의도동",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 20100,
    "low_text": "201000000",
    "appraisal": 20100,
@@ -3333,7 +3326,7 @@
    "dong": "당산동5가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 23200,
    "low_text": "232000000",
    "appraisal": 23200,
@@ -3358,7 +3351,7 @@
    "dong": "신길동",
    "use": "도시형생활주택",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 10200,
    "low_text": "102000000",
    "appraisal": 10200,
@@ -3383,7 +3376,7 @@
    "dong": "영등포동2가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 10480,
    "low_text": "104800000",
    "appraisal": 26200,
@@ -3408,7 +3401,7 @@
    "dong": "양평동6가",
    "use": "오피스텔",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 20100,
    "low_text": "201000000",
    "appraisal": 20100,
@@ -3433,7 +3426,7 @@
    "dong": "신길동",
    "use": "다세대주택",
    "kind": "압류재산",
-   "status": "입찰준비중",
+   "status": "입찰진행중",
    "low": 34000,
    "low_text": "340000000",
    "appraisal": 34000,
