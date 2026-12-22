@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21 13:51",
- "today": "2026-12-21",
+ "updated": "2026-12-22 15:07",
+ "today": "2026-12-22",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -38,25 +38,28 @@
  "status": {
   "실거래가": {
    "ok": false,
-   "calls": 385,
+   "calls": 0,
    "errors": [
-    "빌라 전월세 성동구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 성동구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 광진구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 광진구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 광진구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 동대문구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 동대문구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 동대문구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중랑구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중랑구 202611: 시간 초과로 건너뜀 (서버 응답 지연)"
+    "아파트 매매 종로구 202612: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 종로구 202611: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 종로구 202610: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 중구 202612: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 중구 202611: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 중구 202610: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 용산구 202612: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 용산구 202611: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 용산구 202610: 접속 실패: <urlopen error timed out>",
+    "아파트 매매 성동구 202612: 접속 실패: <urlopen error timed out>"
    ],
-   "error_count": 65,
-   "kept_prev": 7861
+   "error_count": 450,
+   "kept_prev": 23912
   },
   "LH": {
-   "ok": true,
-   "count": 9
+   "ok": false,
+   "errors": [
+    "접속 실패: <urlopen error timed out>"
+   ],
+   "error_count": 1
   },
   "SH": {
    "ok": true,
@@ -67,8 +70,12 @@
    "count": 20
   },
   "공매(온비드)": {
-   "ok": true,
-   "count": 209
+   "ok": false,
+   "errors": [
+    "접속 실패: <urlopen error timed out>"
+   ],
+   "error_count": 1,
+   "setup": true
   }
  },
  "areas": [
@@ -78,7 +85,7 @@
    "sale": 159,
    "jeonse": 162,
    "wolse": 397,
-   "new": 3
+   "new": 0
   },
   {
    "code": "11740",
@@ -86,7 +93,7 @@
    "sale": 250,
    "jeonse": 273,
    "wolse": 547,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11305",
@@ -102,7 +109,7 @@
    "sale": 481,
    "jeonse": 616,
    "wolse": 1113,
-   "new": 15
+   "new": 0
   },
   {
    "code": "11620",
@@ -110,7 +117,7 @@
    "sale": 364,
    "jeonse": 140,
    "wolse": 363,
-   "new": 6
+   "new": 0
   },
   {
    "code": "11215",
@@ -126,7 +133,7 @@
    "sale": 369,
    "jeonse": 280,
    "wolse": 692,
-   "new": 4
+   "new": 0
   },
   {
    "code": "11545",
@@ -142,7 +149,7 @@
    "sale": 677,
    "jeonse": 671,
    "wolse": 733,
-   "new": 3
+   "new": 0
   },
   {
    "code": "11320",
@@ -150,7 +157,7 @@
    "sale": 460,
    "jeonse": 282,
    "wolse": 467,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11230",
@@ -158,7 +165,7 @@
    "sale": 194,
    "jeonse": 188,
    "wolse": 301,
-   "new": 11
+   "new": 0
   },
   {
    "code": "11590",
@@ -166,7 +173,7 @@
    "sale": 164,
    "jeonse": 190,
    "wolse": 168,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11440",
@@ -174,7 +181,7 @@
    "sale": 147,
    "jeonse": 320,
    "wolse": 477,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11410",
@@ -182,7 +189,7 @@
    "sale": 154,
    "jeonse": 163,
    "wolse": 220,
-   "new": 2
+   "new": 0
   },
   {
    "code": "11650",
@@ -198,7 +205,7 @@
    "sale": 77,
    "jeonse": 98,
    "wolse": 129,
-   "new": 2
+   "new": 0
   },
   {
    "code": "11290",
@@ -214,7 +221,7 @@
    "sale": 323,
    "jeonse": 518,
    "wolse": 876,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11470",
@@ -222,7 +229,7 @@
    "sale": 271,
    "jeonse": 427,
    "wolse": 479,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11560",
@@ -230,7 +237,7 @@
    "sale": 251,
    "jeonse": 285,
    "wolse": 433,
-   "new": 4
+   "new": 0
   },
   {
    "code": "11170",
@@ -238,7 +245,7 @@
    "sale": 47,
    "jeonse": 255,
    "wolse": 145,
-   "new": 1
+   "new": 0
   },
   {
    "code": "11380",
@@ -246,7 +253,7 @@
    "sale": 453,
    "jeonse": 441,
    "wolse": 509,
-   "new": 12
+   "new": 0
   },
   {
    "code": "11110",
@@ -254,7 +261,7 @@
    "sale": 66,
    "jeonse": 65,
    "wolse": 133,
-   "new": 3
+   "new": 0
   },
   {
    "code": "11140",
@@ -270,7 +277,7 @@
    "sale": 401,
    "jeonse": 255,
    "wolse": 453,
-   "new": 11
+   "new": 0
   }
  ],
  "favs": [
@@ -293,6 +300,36 @@
  ],
  "notices": [
   {
+   "id": "SH|315256",
+   "source": "SH",
+   "title": "2025년 공공 및 주거환경임대주택 예비6차 당첨자 발표",
+   "category": "공공주택공급부",
+   "status": "",
+   "date": "2026-12-21",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315256",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-22"
+  },
+  {
+   "id": "SH|315155",
+   "source": "SH",
+   "title": "제52차 장기전세주택 입주자 모집공고(2026.12.21. 공고)",
+   "category": "미리내집공급부",
+   "status": "",
+   "date": "2026-12-21",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315155",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-22"
+  },
+  {
    "id": "SH|315160",
    "source": "SH",
    "title": "제9차 장기전세주택2(미리내집) 입주자 모집 공고(2026. 12. 21.)",
@@ -306,6 +343,36 @@
    "youth": false,
    "wanted": true,
    "first_seen": "2026-12-21"
+  },
+  {
+   "id": "SH|315238",
+   "source": "SH",
+   "title": "2026 SH 지속가능경영보고서 발간 용역 서면질의에 대한 회신 공지",
+   "category": "ESG전략부",
+   "status": "",
+   "date": "2026-12-21",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315238",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-22"
+  },
+  {
+   "id": "SH|315273",
+   "source": "SH",
+   "title": "장기 미분양 상가(고덕 및 내곡) 계약체결 현황 및 선착순 수의계약 지정계좌 안내",
+   "category": "복합시설운영관리부",
+   "status": "",
+   "date": "2026-12-21",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315273",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-22"
   },
   {
    "id": "SH|315241",
@@ -381,66 +448,6 @@
    "youth": false,
    "wanted": false,
    "first_seen": "2026-12-20"
-  },
-  {
-   "id": "SH|315110",
-   "source": "SH",
-   "title": "제6차 장기전세주택2(2025.11.28.공고) 예비 6차 입주대상자 발표",
-   "category": "미리내집공급부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315110",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-20"
-  },
-  {
-   "id": "SH|315133",
-   "source": "SH",
-   "title": "2026-12차 재개발임대주택 철거민 특별공급",
-   "category": "주택공급기준부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315133",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-20"
-  },
-  {
-   "id": "SH|315108",
-   "source": "SH",
-   "title": "2026년 하반기 일반 매입임대주택(다가구, 원룸) 입주대기자 선정결과 발표",
-   "category": "매입주택공급부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315108",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-20"
-  },
-  {
-   "id": "SH|315139",
-   "source": "SH",
-   "title": "서울주택도시개발공사 전문직(경영전문가) 자산운용본부장 채용 서류심사 합격자 발표 및 면접시험 공고",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315139",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-18"
   },
   {
    "id": "SOCO|6945",
@@ -730,66 +737,6 @@
    "first_seen": "2026-12-07"
   },
   {
-   "id": "LH|2015122300021160",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021163",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021157",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021156",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "",
-   "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
    "id": "SOCO|6929",
    "source": "청년안심주택",
    "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
@@ -854,6 +801,66 @@
    "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6926&menuNo=400008",
    "program": "청년안심주택",
    "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021160",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021163",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021157",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "id": "LH|2015122300021156",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "",
+   "youth": false,
    "wanted": true,
    "first_seen": "2026-12-04"
   },
