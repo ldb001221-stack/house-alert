@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22 15:07",
- "today": "2026-12-22",
+ "updated": "2026-12-23 14:29",
+ "today": "2026-12-23",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -300,6 +300,51 @@
  ],
  "notices": [
   {
+   "id": "SH|315317",
+   "source": "SH",
+   "title": "갈현 공공기숙사 주택공개 및 사전점검 안내",
+   "category": "은평주거안심종합센터",
+   "status": "",
+   "date": "2026-12-23",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315317",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "SH|315353",
+   "source": "SH",
+   "title": "2026-2차 희망하우징(공공기숙사) 입주자 모집공고(2026. 9. 17.) 당첨자 및 예비자 발표",
+   "category": "맞춤주택공급부",
+   "status": "",
+   "date": "2026-12-22",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315353",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "SH|315398",
+   "source": "SH",
+   "title": "신촌동 주민센터 복합화사업 건설공사 안전점검 수행기관 지정 공고",
+   "category": "건설공사2부",
+   "status": "",
+   "date": "2026-12-22",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315398",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-23"
+  },
+  {
    "id": "SH|315256",
    "source": "SH",
    "title": "2025년 공공 및 주거환경임대주택 예비6차 당첨자 발표",
@@ -403,51 +448,6 @@
    "youth": false,
    "wanted": false,
    "first_seen": "2026-12-21"
-  },
-  {
-   "id": "SH|315159",
-   "source": "SH",
-   "title": "자립준비청년 2026년 하반기 청년 매입임대주택 우선공급 (2026. 11. 30.) 인터넷 청약 최종 경쟁률 공지",
-   "category": "매입주택공급부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315159",
-   "program": "청년 매입임대",
-   "youth": true,
-   "wanted": true,
-   "first_seen": "2026-12-20"
-  },
-  {
-   "id": "SH|315157",
-   "source": "SH",
-   "title": "2025년 3차 청년안심주택(2025. 12. 30. 공고) 예비6차 당첨자 발표",
-   "category": "맞춤주택공급부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315157",
-   "program": "청년안심주택",
-   "youth": true,
-   "wanted": false,
-   "first_seen": "2026-12-20"
-  },
-  {
-   "id": "SH|315111",
-   "source": "SH",
-   "title": "제7차 장기전세주택2(2026.4.24.공고) 예비 2차 입주대상자 발표",
-   "category": "미리내집공급부",
-   "status": "",
-   "date": "2026-12-18",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315111",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-20"
   },
   {
    "id": "SOCO|6945",
