@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26 14:17",
- "today": "2026-12-26",
+ "updated": "2026-12-27 14:03",
+ "today": "2026-12-27",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -67,7 +67,7 @@
    "sale": 177,
    "jeonse": 180,
    "wolse": 435,
-   "new": 75
+   "new": 0
   },
   {
    "code": "11740",
@@ -75,7 +75,7 @@
    "sale": 267,
    "jeonse": 309,
    "wolse": 627,
-   "new": 134
+   "new": 0
   },
   {
    "code": "11305",
@@ -83,7 +83,7 @@
    "sale": 268,
    "jeonse": 189,
    "wolse": 266,
-   "new": 50
+   "new": 0
   },
   {
    "code": "11500",
@@ -91,15 +91,15 @@
    "sale": 516,
    "jeonse": 663,
    "wolse": 1198,
-   "new": 169
+   "new": 0
   },
   {
    "code": "11620",
    "gu": "관악구",
    "sale": 381,
    "jeonse": 155,
-   "wolse": 447,
-   "new": 115
+   "wolse": 448,
+   "new": 1
   },
   {
    "code": "11215",
@@ -107,15 +107,15 @@
    "sale": 117,
    "jeonse": 275,
    "wolse": 230,
-   "new": 62
+   "new": 0
   },
   {
    "code": "11530",
    "gu": "구로구",
-   "sale": 376,
-   "jeonse": 306,
+   "sale": 375,
+   "jeonse": 307,
    "wolse": 771,
-   "new": 112
+   "new": 1
   },
   {
    "code": "11545",
@@ -123,23 +123,23 @@
    "sale": 344,
    "jeonse": 279,
    "wolse": 346,
-   "new": 72
+   "new": 0
   },
   {
    "code": "11350",
    "gu": "노원구",
    "sale": 738,
    "jeonse": 712,
-   "wolse": 785,
-   "new": 153
+   "wolse": 786,
+   "new": 1
   },
   {
    "code": "11320",
    "gu": "도봉구",
    "sale": 515,
    "jeonse": 306,
-   "wolse": 509,
-   "new": 121
+   "wolse": 510,
+   "new": 1
   },
   {
    "code": "11230",
@@ -147,7 +147,7 @@
    "sale": 268,
    "jeonse": 200,
    "wolse": 343,
-   "new": 130
+   "new": 0
   },
   {
    "code": "11590",
@@ -155,7 +155,7 @@
    "sale": 176,
    "jeonse": 206,
    "wolse": 180,
-   "new": 40
+   "new": 0
   },
   {
    "code": "11440",
@@ -163,7 +163,7 @@
    "sale": 155,
    "jeonse": 354,
    "wolse": 533,
-   "new": 102
+   "new": 0
   },
   {
    "code": "11410",
@@ -171,7 +171,7 @@
    "sale": 161,
    "jeonse": 171,
    "wolse": 254,
-   "new": 51
+   "new": 0
   },
   {
    "code": "11650",
@@ -179,7 +179,7 @@
    "sale": 148,
    "jeonse": 174,
    "wolse": 324,
-   "new": 61
+   "new": 0
   },
   {
    "code": "11200",
@@ -187,7 +187,7 @@
    "sale": 80,
    "jeonse": 109,
    "wolse": 191,
-   "new": 76
+   "new": 0
   },
   {
    "code": "11290",
@@ -195,7 +195,7 @@
    "sale": 204,
    "jeonse": 227,
    "wolse": 245,
-   "new": 95
+   "new": 0
   },
   {
    "code": "11710",
@@ -203,15 +203,15 @@
    "sale": 335,
    "jeonse": 561,
    "wolse": 973,
-   "new": 153
+   "new": 0
   },
   {
    "code": "11470",
    "gu": "양천구",
    "sale": 285,
-   "jeonse": 459,
+   "jeonse": 460,
    "wolse": 504,
-   "new": 74
+   "new": 1
   },
   {
    "code": "11560",
@@ -219,7 +219,7 @@
    "sale": 270,
    "jeonse": 311,
    "wolse": 470,
-   "new": 90
+   "new": 0
   },
   {
    "code": "11170",
@@ -227,15 +227,15 @@
    "sale": 54,
    "jeonse": 286,
    "wolse": 168,
-   "new": 63
+   "new": 0
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 517,
+   "sale": 516,
    "jeonse": 478,
    "wolse": 546,
-   "new": 137
+   "new": 0
   },
   {
    "code": "11110",
@@ -243,7 +243,7 @@
    "sale": 71,
    "jeonse": 71,
    "wolse": 159,
-   "new": 38
+   "new": 0
   },
   {
    "code": "11140",
@@ -251,7 +251,7 @@
    "sale": 54,
    "jeonse": 89,
    "wolse": 89,
-   "new": 30
+   "new": 0
   },
   {
    "code": "11260",
@@ -259,7 +259,7 @@
    "sale": 425,
    "jeonse": 270,
    "wolse": 482,
-   "new": 69
+   "new": 0
   }
  ],
  "favs": [
@@ -832,6 +832,21 @@
    "first_seen": "2026-12-04"
   },
   {
+   "id": "LH|2015122300021163",
+   "source": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "category": "매입임대",
+   "status": "접수마감",
+   "date": "2026-12-03",
+   "deadline": "2026-12-16",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "program": "청년 매입임대",
+   "youth": true,
+   "wanted": true,
+   "first_seen": "2026-12-04"
+  },
+  {
    "id": "LH|2015122300021157",
    "source": "LH",
    "title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
@@ -858,21 +873,6 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "program": "",
    "youth": false,
-   "wanted": true,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "id": "LH|2015122300021163",
-   "source": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "category": "매입임대",
-   "status": "접수마감",
-   "date": "2026-12-03",
-   "deadline": "2026-12-16",
-   "region": "서울특별시",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "program": "청년 매입임대",
-   "youth": true,
    "wanted": true,
    "first_seen": "2026-12-04"
   },
