@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29 15:36",
- "today": "2026-12-29",
+ "updated": "2026-12-30 14:41",
+ "today": "2026-12-30",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -38,159 +38,162 @@
  "status": {
   "실거래가": {
    "ok": false,
-   "calls": 376,
+   "calls": 296,
    "errors": [
-    "빌라 전월세 종로구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 종로구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 중구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 용산구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 용산구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 용산구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 성동구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "빌라 전월세 성동구 202611: 시간 초과로 건너뜀 (서버 응답 지연)"
+    "오피스텔 전월세 송파구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "오피스텔 전월세 강동구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "오피스텔 전월세 강동구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "오피스텔 전월세 강동구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 종로구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 종로구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 종로구 202610: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 중구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 중구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 중구 202610: 시간 초과로 건너뜀 (서버 응답 지연)"
    ],
-   "error_count": 74,
-   "kept_prev": 9072
+   "error_count": 154,
+   "kept_prev": 13001
   },
   "LH": {
    "ok": true,
-   "count": 11
+   "count": 13
   },
   "SH": {
    "ok": true,
    "count": 10
   },
   "청년안심주택": {
-   "ok": true,
-   "count": 20
+   "ok": false,
+   "errors": [
+    "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+   ],
+   "error_count": 1
   },
   "공매(온비드)": {
    "ok": true,
-   "count": 168
+   "count": 167
   }
  },
  "areas": [
   {
    "code": "11680",
    "gu": "강남구",
-   "sale": 180,
+   "sale": 184,
    "jeonse": 181,
-   "wolse": 443,
-   "new": 12
+   "wolse": 448,
+   "new": 9
   },
   {
    "code": "11740",
    "gu": "강동구",
-   "sale": 271,
+   "sale": 273,
    "jeonse": 309,
-   "wolse": 649,
-   "new": 26
+   "wolse": 661,
+   "new": 14
   },
   {
    "code": "11305",
    "gu": "강북구",
-   "sale": 276,
+   "sale": 283,
    "jeonse": 190,
-   "wolse": 270,
-   "new": 11
+   "wolse": 272,
+   "new": 9
   },
   {
    "code": "11500",
    "gu": "강서구",
-   "sale": 533,
-   "jeonse": 672,
-   "wolse": 1211,
-   "new": 39
+   "sale": 539,
+   "jeonse": 676,
+   "wolse": 1227,
+   "new": 27
   },
   {
    "code": "11620",
    "gu": "관악구",
-   "sale": 386,
+   "sale": 387,
    "jeonse": 157,
-   "wolse": 450,
-   "new": 10
+   "wolse": 455,
+   "new": 6
   },
   {
    "code": "11215",
    "gu": "광진구",
-   "sale": 143,
+   "sale": 213,
    "jeonse": 275,
-   "wolse": 234,
-   "new": 31
+   "wolse": 235,
+   "new": 71
   },
   {
    "code": "11530",
    "gu": "구로구",
-   "sale": 380,
-   "jeonse": 309,
-   "wolse": 795,
-   "new": 30
+   "sale": 382,
+   "jeonse": 312,
+   "wolse": 806,
+   "new": 16
   },
   {
    "code": "11545",
    "gu": "금천구",
-   "sale": 348,
-   "jeonse": 282,
-   "wolse": 351,
-   "new": 12
+   "sale": 349,
+   "jeonse": 284,
+   "wolse": 352,
+   "new": 4
   },
   {
    "code": "11350",
    "gu": "노원구",
-   "sale": 740,
-   "jeonse": 733,
-   "wolse": 807,
-   "new": 44
+   "sale": 766,
+   "jeonse": 744,
+   "wolse": 820,
+   "new": 50
   },
   {
    "code": "11320",
    "gu": "도봉구",
-   "sale": 522,
-   "jeonse": 316,
-   "wolse": 517,
-   "new": 24
+   "sale": 525,
+   "jeonse": 320,
+   "wolse": 522,
+   "new": 12
   },
   {
    "code": "11230",
    "gu": "동대문구",
-   "sale": 274,
-   "jeonse": 201,
-   "wolse": 381,
-   "new": 44
+   "sale": 273,
+   "jeonse": 202,
+   "wolse": 390,
+   "new": 10
   },
   {
    "code": "11590",
    "gu": "동작구",
    "sale": 179,
    "jeonse": 207,
-   "wolse": 188,
-   "new": 12
+   "wolse": 191,
+   "new": 3
   },
   {
    "code": "11440",
    "gu": "마포구",
-   "sale": 163,
-   "jeonse": 357,
-   "wolse": 540,
-   "new": 14
+   "sale": 164,
+   "jeonse": 360,
+   "wolse": 544,
+   "new": 8
   },
   {
    "code": "11410",
    "gu": "서대문구",
-   "sale": 166,
+   "sale": 167,
    "jeonse": 171,
-   "wolse": 264,
-   "new": 15
+   "wolse": 265,
+   "new": 2
   },
   {
    "code": "11650",
    "gu": "서초구",
    "sale": 151,
-   "jeonse": 176,
-   "wolse": 327,
-   "new": 8
+   "jeonse": 180,
+   "wolse": 329,
+   "new": 6
   },
   {
    "code": "11200",
@@ -198,79 +201,79 @@
    "sale": 81,
    "jeonse": 114,
    "wolse": 193,
-   "new": 39
+   "new": 0
   },
   {
    "code": "11290",
    "gu": "성북구",
-   "sale": 204,
-   "jeonse": 228,
+   "sale": 205,
+   "jeonse": 229,
    "wolse": 254,
-   "new": 10
+   "new": 3
   },
   {
    "code": "11710",
    "gu": "송파구",
    "sale": 338,
-   "jeonse": 564,
-   "wolse": 985,
-   "new": 18
+   "jeonse": 566,
+   "wolse": 991,
+   "new": 8
   },
   {
    "code": "11470",
    "gu": "양천구",
    "sale": 287,
-   "jeonse": 461,
-   "wolse": 517,
-   "new": 18
+   "jeonse": 464,
+   "wolse": 528,
+   "new": 14
   },
   {
    "code": "11560",
    "gu": "영등포구",
-   "sale": 274,
-   "jeonse": 312,
-   "wolse": 479,
-   "new": 15
+   "sale": 276,
+   "jeonse": 315,
+   "wolse": 488,
+   "new": 14
   },
   {
    "code": "11170",
    "gu": "용산구",
    "sale": 54,
-   "jeonse": 288,
-   "wolse": 171,
-   "new": 5
+   "jeonse": 289,
+   "wolse": 173,
+   "new": 3
   },
   {
    "code": "11380",
    "gu": "은평구",
-   "sale": 549,
-   "jeonse": 479,
-   "wolse": 548,
-   "new": 35
+   "sale": 554,
+   "jeonse": 480,
+   "wolse": 550,
+   "new": 8
   },
   {
    "code": "11110",
    "gu": "종로구",
-   "sale": 72,
-   "jeonse": 74,
-   "wolse": 163,
-   "new": 9
+   "sale": 74,
+   "jeonse": 75,
+   "wolse": 165,
+   "new": 5
   },
   {
    "code": "11140",
    "gu": "중구",
-   "sale": 59,
+   "sale": 60,
    "jeonse": 89,
-   "wolse": 90,
-   "new": 5
+   "wolse": 92,
+   "new": 3
   },
   {
    "code": "11260",
    "gu": "중랑구",
-   "sale": 444,
-   "jeonse": 272,
-   "wolse": 498,
-   "new": 37
+   "sale": 448,
+   "jeonse": 273,
+   "wolse": 508,
+   "new": 15
   }
  ],
  "favs": [
@@ -292,6 +295,66 @@
   }
  ],
  "notices": [
+  {
+   "id": "LH|2015122300021248",
+   "source": "LH",
+   "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+   "category": "집주인임대",
+   "status": "공고중",
+   "date": "2026-12-30",
+   "deadline": "2027-01-13",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37&mi=1026",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "LH|2015122300021247",
+   "source": "LH",
+   "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+   "category": "집주인임대",
+   "status": "공고중",
+   "date": "2026-12-30",
+   "deadline": "2027-01-13",
+   "region": "서울특별시",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021247&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026",
+   "program": "",
+   "youth": false,
+   "wanted": true,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "SH|315648",
+   "source": "SH",
+   "title": "2026 가든파이브 라이프동 잔여상가(업무시설) 1차 분양공고",
+   "category": "가든파이브관리부",
+   "status": "",
+   "date": "2026-12-30",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315648",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "SH|315472",
+   "source": "SH",
+   "title": "2026년 가양동 육아 협동조합주택(이음채) 잔여세대 입주자 모집공고(2026. 6. 23.) 예비 4차 당첨자 발표",
+   "category": "맞춤주택공급부",
+   "status": "",
+   "date": "2026-12-30",
+   "deadline": "",
+   "region": "서울",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315472",
+   "program": "",
+   "youth": false,
+   "wanted": false,
+   "first_seen": "2026-12-30"
+  },
   {
    "id": "SH|315749",
    "source": "SH",
@@ -323,7 +386,7 @@
    "first_seen": "2026-12-29"
   },
   {
-   "id": "SH|315688",
+   "id": "SH|315784",
    "source": "SH",
    "title": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
    "category": "맞춤주택공급부",
@@ -331,11 +394,11 @@
    "date": "2026-12-28",
    "deadline": "",
    "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315688",
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315784",
    "program": "청년안심주택",
    "youth": true,
    "wanted": true,
-   "first_seen": "2026-12-29"
+   "first_seen": "2026-12-30"
   },
   {
    "id": "SH|315687",
@@ -407,36 +470,6 @@
    "deadline": "",
    "region": "서울",
    "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315662",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-28"
-  },
-  {
-   "id": "SH|315660",
-   "source": "SH",
-   "title": "서울주택도시개발공사 전문직(경영전문가) 도시활성화본부장 채용 최종 합격자 발표",
-   "category": "인사부",
-   "status": "",
-   "date": "2026-12-28",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315660",
-   "program": "",
-   "youth": false,
-   "wanted": false,
-   "first_seen": "2026-12-28"
-  },
-  {
-   "id": "SH|315478",
-   "source": "SH",
-   "title": "가든파이브 라이프동 잔여상가(판매시설) 매각공고",
-   "category": "가든파이브관리부",
-   "status": "",
-   "date": "2026-12-28",
-   "deadline": "",
-   "region": "서울",
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315478",
    "program": "",
    "youth": false,
    "wanted": false,
@@ -3421,31 +3454,6 @@
    "org": "한국자산관리공사",
    "onbid_no": "2047721",
    "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17119574&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
-   "handover": "매수인",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "id": "ONBID|2026-16735-001|6226285",
-   "name": "서울특별시 영등포구 당산동6가 336-4 유탑유블레스2차 제4층 제411호",
-   "gu": "영등포구",
-   "dong": "당산동6가",
-   "use": "도시형생활주택",
-   "kind": "압류재산",
-   "status": "입찰준비중",
-   "low": 15600,
-   "low_text": "156000000",
-   "appraisal": 15600,
-   "low_ratio": null,
-   "fails": 0,
-   "bid_start": "202701181400",
-   "bid_end": "202701201700",
-   "area": 13.71,
-   "pyeong": 4.1,
-   "share": false,
-   "private_contract": false,
-   "org": "한국자산관리공사",
-   "onbid_no": "2050042",
-   "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17134642&atchSn=2&hashCrpsNo=APJAONJNCNOIBNOKBHAJOOGOFIBJHGFBLDFCINIKIFNAOCEPJJPBNHFOIINCDDGN&downloadImageKind=THNL_NM",
    "handover": "매수인",
    "first_seen": "2026-12-03"
   },
