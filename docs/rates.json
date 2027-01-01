@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-01",
-  "checked": "2026-12-16",
-  "summary": "변경 없음. 보금자리론 12월 금리 동결(5.2% 유지, 주택금융공사 12/2 발표 보도), 시중은행 주담대 금리는 한국은행 11월 통계가 12월 말 발표 예정이라 10월 기준 5.0% 유지. 스트레스 금리 3.0%p(2025.10.16 시행) 등 나머지는 공식 변경 확인 불가로 유지.",
+  "checked": "2027-01-01",
+  "summary": "변경 없음. 한국은행 11월 신규취급액 기준 주담대 금리 4.96%(반올림 5.0% 유지), 보금자리론 2027년 1월 금리 동결(30년 5.2%), 수도권·규제지역 스트레스 금리 3.0%p 유지. 디딤돌대출은 2027년 변경 공식 확인 불가로 기존 값 유지.",
   "bank": {
     "name": "시중은행 주담대",
     "rate": 5.0,
@@ -42,8 +42,9 @@
     "ratio": 80
   },
   "sources": [
-    "https://www.metroseoul.co.kr/article/20261202500336",
-    "https://www.newsis.com/view/NISX20260716_0003712520",
+    "https://www.newsis.com/view/NISX20261229_0003927487",
+    "https://biz.newdaily.co.kr/site/data/html/2026/12/28/2026122850238.html",
+    "https://www.ajunews.com/view/20261228152843262",
     "https://www.newsis.com/view/NISX20251015_0003363853",
     "https://www.hf.go.kr/ko/interest-rate-guidance.do"
   ]
