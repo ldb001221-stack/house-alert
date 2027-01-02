@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01 15:03",
- "today": "2027-01-01",
+ "updated": "2027-01-02 14:33",
+ "today": "2027-01-02",
  "criteria": {
   "regions": [
    "서울대입구·낙성대 (관악구)",
@@ -38,21 +38,21 @@
  "status": {
   "실거래가": {
    "ok": false,
-   "calls": 251,
+   "calls": 296,
    "errors": [
-    "아파트 매매 강북구 202612: 접속 실패: Remote end closed connection without response",
-    "아파트 매매 강서구 202611: 접속 실패: Remote end closed connection without response",
-    "아파트 매매 금천구 202612: 접속 실패: Remote end closed connection without response",
-    "오피스텔 전월세 도봉구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "오피스텔 전월세 노원구 202701: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "오피스텔 전월세 노원구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "오피스텔 전월세 노원구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "오피스텔 전월세 은평구 202701: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "오피스텔 전월세 은평구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
-    "오피스텔 전월세 은평구 202611: 시간 초과로 건너뜀 (서버 응답 지연)"
+    "아파트 전월세 강북구 202611: 접속 실패: Remote end closed connection without response",
+    "오피스텔 전월세 강동구 202701: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "오피스텔 전월세 강동구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "오피스텔 전월세 강동구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 종로구 202701: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 종로구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 종로구 202611: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 중구 202701: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 중구 202612: 시간 초과로 건너뜀 (서버 응답 지연)",
+    "빌라 매매 중구 202611: 시간 초과로 건너뜀 (서버 응답 지연)"
    ],
-   "error_count": 199,
-   "kept_prev": 9022
+   "error_count": 154,
+   "kept_prev": 7218
   },
   "LH": {
    "ok": true,
@@ -67,12 +67,8 @@
    "count": 20
   },
   "공매(온비드)": {
-   "ok": false,
-   "errors": [
-    "접속 실패: Remote end closed connection without response"
-   ],
-   "error_count": 1,
-   "setup": true
+   "ok": true,
+   "count": 165
   }
  },
  "areas": [
@@ -80,9 +76,9 @@
    "code": "11680",
    "gu": "강남구",
    "sale": 102,
-   "jeonse": 110,
-   "wolse": 250,
-   "new": 8
+   "jeonse": 112,
+   "wolse": 254,
+   "new": 6
   },
   {
    "code": "11740",
@@ -90,31 +86,31 @@
    "sale": 149,
    "jeonse": 171,
    "wolse": 421,
-   "new": 4
+   "new": 0
   },
   {
    "code": "11305",
    "gu": "강북구",
-   "sale": 163,
+   "sale": 165,
    "jeonse": 107,
    "wolse": 189,
-   "new": 5
+   "new": 2
   },
   {
    "code": "11500",
    "gu": "강서구",
    "sale": 302,
-   "jeonse": 405,
-   "wolse": 766,
-   "new": 9
+   "jeonse": 416,
+   "wolse": 786,
+   "new": 31
   },
   {
    "code": "11620",
    "gu": "관악구",
    "sale": 198,
    "jeonse": 99,
-   "wolse": 277,
-   "new": 4
+   "wolse": 279,
+   "new": 3
   },
   {
    "code": "11215",
@@ -122,31 +118,31 @@
    "sale": 148,
    "jeonse": 162,
    "wolse": 154,
-   "new": 4
+   "new": 0
   },
   {
    "code": "11530",
    "gu": "구로구",
    "sale": 179,
-   "jeonse": 193,
-   "wolse": 496,
-   "new": 15
+   "jeonse": 196,
+   "wolse": 500,
+   "new": 7
   },
   {
    "code": "11545",
    "gu": "금천구",
-   "sale": 244,
-   "jeonse": 165,
-   "wolse": 232,
-   "new": 4
+   "sale": 246,
+   "jeonse": 166,
+   "wolse": 241,
+   "new": 12
   },
   {
    "code": "11350",
    "gu": "노원구",
    "sale": 446,
    "jeonse": 430,
-   "wolse": 493,
-   "new": 32
+   "wolse": 496,
+   "new": 4
   },
   {
    "code": "11320",
@@ -154,7 +150,7 @@
    "sale": 254,
    "jeonse": 187,
    "wolse": 318,
-   "new": 16
+   "new": 0
   },
   {
    "code": "11230",
@@ -162,7 +158,7 @@
    "sale": 175,
    "jeonse": 126,
    "wolse": 275,
-   "new": 17
+   "new": 0
   },
   {
    "code": "11590",
@@ -170,31 +166,31 @@
    "sale": 97,
    "jeonse": 122,
    "wolse": 126,
-   "new": 2
+   "new": 0
   },
   {
    "code": "11440",
    "gu": "마포구",
    "sale": 92,
    "jeonse": 217,
-   "wolse": 358,
-   "new": 4
+   "wolse": 365,
+   "new": 7
   },
   {
    "code": "11410",
    "gu": "서대문구",
    "sale": 94,
-   "jeonse": 97,
-   "wolse": 157,
-   "new": 1
+   "jeonse": 98,
+   "wolse": 159,
+   "new": 3
   },
   {
    "code": "11650",
    "gu": "서초구",
    "sale": 82,
-   "jeonse": 111,
-   "wolse": 193,
-   "new": 1
+   "jeonse": 112,
+   "wolse": 196,
+   "new": 4
   },
   {
    "code": "11200",
@@ -202,7 +198,7 @@
    "sale": 55,
    "jeonse": 68,
    "wolse": 132,
-   "new": 6
+   "new": 0
   },
   {
    "code": "11290",
@@ -210,31 +206,31 @@
    "sale": 102,
    "jeonse": 145,
    "wolse": 154,
-   "new": 7
+   "new": 0
   },
   {
    "code": "11710",
    "gu": "송파구",
    "sale": 155,
    "jeonse": 340,
-   "wolse": 535,
-   "new": 4
+   "wolse": 541,
+   "new": 6
   },
   {
    "code": "11470",
    "gu": "양천구",
    "sale": 160,
    "jeonse": 272,
-   "wolse": 330,
-   "new": 3
+   "wolse": 334,
+   "new": 4
   },
   {
    "code": "11560",
    "gu": "영등포구",
-   "sale": 156,
-   "jeonse": 191,
-   "wolse": 294,
-   "new": 2
+   "sale": 155,
+   "jeonse": 197,
+   "wolse": 308,
+   "new": 20
   },
   {
    "code": "11170",
@@ -242,15 +238,15 @@
    "sale": 32,
    "jeonse": 173,
    "wolse": 91,
-   "new": 8
+   "new": 0
   },
   {
    "code": "11380",
    "gu": "은평구",
    "sale": 353,
-   "jeonse": 289,
-   "wolse": 358,
-   "new": 3
+   "jeonse": 291,
+   "wolse": 361,
+   "new": 5
   },
   {
    "code": "11110",
@@ -258,7 +254,7 @@
    "sale": 47,
    "jeonse": 52,
    "wolse": 115,
-   "new": 2
+   "new": 0
   },
   {
    "code": "11140",
@@ -266,7 +262,7 @@
    "sale": 43,
    "jeonse": 61,
    "wolse": 66,
-   "new": 4
+   "new": 0
   },
   {
    "code": "11260",
@@ -274,7 +270,7 @@
    "sale": 240,
    "jeonse": 180,
    "wolse": 295,
-   "new": 5
+   "new": 0
   }
  ],
  "favs": [
@@ -3097,56 +3093,6 @@
    "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17142926&atchSn=1&hashCrpsNo=AGNMKLFIFHFHNNENNJEGOAGEPKKEPDFECBPFKFAKKCMOLEHOOBOBPHMONIABEMON&downloadImageKind=THNL_NM",
    "handover": "매수자",
    "first_seen": "2026-12-10"
-  },
-  {
-   "id": "ONBID|2026-1100-062129|6277740",
-   "name": "서울특별시 영등포구 신길동 98-12, 704호 도시형생활주택",
-   "gu": "영등포구",
-   "dong": "신길동",
-   "use": "도시형생활주택",
-   "kind": "기타일반재산",
-   "status": "입찰진행중",
-   "low": 30888,
-   "low_text": "308880000",
-   "appraisal": 49500,
-   "low_ratio": null,
-   "fails": 5,
-   "bid_start": "202612280900",
-   "bid_end": "202612301700",
-   "area": 28.63,
-   "pyeong": 8.7,
-   "share": false,
-   "private_contract": false,
-   "org": "신영부동산신탁(주)",
-   "onbid_no": "2078947",
-   "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17126482&atchSn=1&hashCrpsNo=MFALNHECMFPNNDIKAGNLMMAGELHDFJOONHBNNCCGHMBLNJGPEJBEKPADJKCFLDLK&downloadImageKind=THNL_NM",
-   "handover": "낙찰자",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "id": "ONBID|2026-1100-062130|6277741",
-   "name": "서울특별시 영등포구 신길동 98-12, 601호 도시형생활주택",
-   "gu": "영등포구",
-   "dong": "신길동",
-   "use": "도시형생활주택",
-   "kind": "기타일반재산",
-   "status": "입찰진행중",
-   "low": 29640,
-   "low_text": "296400000",
-   "appraisal": 47500,
-   "low_ratio": null,
-   "fails": 5,
-   "bid_start": "202612280900",
-   "bid_end": "202612301700",
-   "area": 27.47,
-   "pyeong": 8.3,
-   "share": false,
-   "private_contract": false,
-   "org": "신영부동산신탁(주)",
-   "onbid_no": "2078948",
-   "img": "https://www.onbid.co.kr/op/cm/syc/filemng/filemngprcs/FileMngPrcsController/dnldFile.do?atchFileLstNo=17126481&atchSn=1&hashCrpsNo=MFALNHECMFPNNDIKAGNLMMAGELHDFJOONHBNNCCGHMBLNJGPEJBEKPADJKCFLDLK&downloadImageKind=THNL_NM",
-   "handover": "낙찰자",
-   "first_seen": "2026-12-03"
   },
   {
    "id": "ONBID|2026-13411-001|6199375",
